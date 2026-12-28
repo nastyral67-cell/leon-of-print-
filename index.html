@@ -13,12 +13,14 @@
   <header class="header">
     <a class="logo" href="#" aria-label="LEON OF PRINT home">LEON<span>OF</span>PRINT<i>®</i></a>
     <nav class="nav" id="mainNav">
+      <a href="#customizer" data-uk="3D-конструктор" data-en="3D designer">3D-конструктор</a>
+      <a href="#prices" data-uk="Ціни" data-en="Prices">Ціни</a>
       <a href="#collections" data-i18n="catalog">Каталог</a>
-      <a href="#blank">LEON BLANK</a>
-      <a href="#print">LEON PRINT</a>
-      <a href="#design">LEON DESIGN</a>
+      <a href="#gallery" data-uk="Галерея" data-en="Gallery">Галерея</a>
       <a class="nav-icon-link" href="#handpaint"><span aria-hidden="true">✍</span> <span data-i18n="handPaintNav">Ручний розпис</span></a>
       <a class="nav-icon-link" href="#reviews"><span aria-hidden="true">★</span> <span data-i18n="reviewsNav">Відгуки</span></a>
+      <a href="#delivery" data-uk="Доставка" data-en="Delivery">Доставка</a>
+      <a href="#faq" data-uk="Питання" data-en="FAQ">Питання</a>
     </nav>
     <div class="header-actions">
       <select id="language" aria-label="Language">
@@ -36,15 +38,88 @@
         <p class="eyebrow"><span></span> INDEPENDENT STREETWEAR BRAND</p>
         <h1 data-i18n="heroTitle">ТВІЙ СТИЛЬ.<br>ТВОЇ ПРАВИЛА.<br><em>ТВІЙ LEON.</em></h1>
         <p class="hero-sub" data-i18n="heroSub">Створюй власний образ. Обирай готові дизайни або персоналізуй одяг під себе.</p>
+        <div class="hero-price" id="heroPrice">
+          <small data-uk="Футболка з вашим принтом" data-en="T-shirt with your print">Футболка з вашим принтом</small>
+          <p><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="tee">₴ 890</b></p>
+          <small id="heroPriceNote" class="hero-price-note"></small>
+        </div>
         <div class="hero-buttons">
-          <a class="btn btn-gold" href="#collections" data-i18n="shopNow">Переглянути каталог</a>
-          <a class="btn btn-outline" href="#design" data-i18n="makeDesign">Створити дизайн</a>
+          <a class="btn btn-gold" href="#customizer" data-uk="Створити дизайн у 3D" data-en="Design it in 3D">Створити дизайн у 3D</a>
+          <a class="btn btn-outline" href="#collections" data-i18n="shopNow">Переглянути каталог</a>
+          <a class="btn btn-outline tg-link" href="#" target="_blank" rel="noopener" hidden>Telegram ↗</a>
         </div>
         <div class="hero-meta"><span>01 / 03</span><span>KYIV · UKRAINE</span><span>EST. LEON</span></div>
       </div>
     </section>
 
     <section class="ticker"><span>LEON OF PRINT</span> ✦ <span>DESIGN YOUR IDENTITY</span> ✦ <span>LEON OF PRINT</span> ✦ <span>DESIGN YOUR IDENTITY</span></section>
+
+    <section class="trust-row" aria-label="Переваги">
+      <div class="trust-item"><b data-uk="Від 1 штуки" data-en="From 1 piece">Від 1 штуки</b><span data-uk="Мінімальної партії немає: замовляйте одну річ для себе чи в подарунок." data-en="No minimum batch: order a single piece for yourself or as a gift.">Мінімальної партії немає: замовляйте одну річ для себе чи в подарунок.</span></div>
+      <div class="trust-item"><b data-uk="3D-макет з усіх боків" data-en="3D mock-up from every side">3D-макет з усіх боків</b><span data-uk="Крутіть виріб і ставте принт на груди, спину та рукави." data-en="Rotate the product and place a print on the chest, back and sleeves.">Крутіть виріб і ставте принт на груди, спину та рукави.</span></div>
+      <div class="trust-item"><b data-uk="Передоплата онлайн" data-en="Prepay online">Передоплата онлайн</b><span data-uk="Решту суми сплачуєте при отриманні." data-en="You pay the rest on delivery.">Решту суми сплачуєте при отриманні.</span></div>
+      <div class="trust-item"><b data-uk="Доставка" data-en="Delivery">Доставка</b><span data-uk="Нова пошта, Укрпошта та міжнародна доставка." data-en="Nova Post, Ukrposhta and international shipping.">Нова пошта, Укрпошта та міжнародна доставка.</span></div>
+      <div class="trust-item" id="trustProduction" hidden><b></b><span data-uk="Термін рахується з моменту підтвердження замовлення." data-en="Counted from order confirmation.">Термін рахується з моменту підтвердження замовлення.</span></div>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="section-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2 data-uk="Три кроки до вашої речі" data-en="Three steps to your piece">Три кроки до вашої речі</h2></div><a class="text-link" href="#customizer" data-uk="Спробувати конструктор ↗" data-en="Try the designer ↗">Спробувати конструктор ↗</a></div>
+      <ol class="steps">
+        <li><span class="step-no">01</span><h3 data-uk="Оберіть виріб" data-en="Pick a product">Оберіть виріб</h3><p data-uk="Футболка, худі, світшот або кружка. Виберіть колір." data-en="T-shirt, hoodie, sweatshirt or mug. Choose a colour.">Футболка, худі, світшот або кружка. Виберіть колір.</p></li>
+        <li><span class="step-no">02</span><h3 data-uk="Додайте принт" data-en="Add your print">Додайте принт</h3><p data-uk="Завантажте зображення або напишіть текст і торкніться манекена там, де потрібен принт." data-en="Upload an image or type a text and tap the mannequin where the print should go.">Завантажте зображення або напишіть текст і торкніться манекена там, де потрібен принт.</p></li>
+        <li><span class="step-no">03</span><h3 data-uk="Оформіть замовлення" data-en="Place the order">Оформіть замовлення</h3><p data-uk="Вкажіть доставку та внесіть передоплату. Макет кожної зони потрапляє до нас разом із замовленням." data-en="Enter delivery details and pay the prepayment. The mock-up of every print area reaches us with your order.">Вкажіть доставку та внесіть передоплату. Макет кожної зони потрапляє до нас разом із замовленням.</p></li>
+      </ol>
+    </section>
+
+    <section class="customizer" id="customizer">
+      <div class="custom-copy"><p class="eyebrow">YOUR IDEA. YOUR DESIGN.</p><h2 data-i18n="customTitle">Створи річ,<br><em>якої ще немає.</em></h2><p data-i18n="customDesc">Завантаж зображення, додай власний текст і створи унікальний принт. Попередній перегляд — перед замовленням.</p><button class="btn btn-gold" id="focusCustomizer" type="button" data-i18n="startDesign">Почати створення ↗</button><small class="note" data-i18n="customNote">Макет можна налаштувати та завантажити для подальшого оформлення замовлення.</small></div>
+      <div class="designer" id="designer">
+        <div class="designer-controls">
+          <label class="control-label" for="garmentType" data-i18n="garment">ОБЕРИ РІЧ</label>
+          <select id="garmentType" class="designer-select"><option value="tee" data-i18n="tshirt">Футболка</option><option value="hoodie" data-i18n="hoodie">Худі</option><option value="sweatshirt" data-i18n="sweatshirt">Світшот</option><option value="mug" data-i18n="mug">Кружка</option></select>
+          <label class="control-label" for="garmentColor" data-i18n="garmentColor">КОЛІР ВИРОБУ</label>
+          <div class="garment-color-row" id="garmentColorOptions"><button type="button" class="garment-color selected" data-garment-color="#17191d" aria-label="Black" title="Black"></button><button type="button" class="garment-color" data-garment-color="#f1f0eb" aria-label="White" title="White"></button><button type="button" class="garment-color" data-garment-color="#17243c" aria-label="Navy" title="Navy"></button><button type="button" class="garment-color" data-garment-color="#85888d" aria-label="Grey" title="Grey"></button><button type="button" class="garment-color" data-garment-color="#c6b69c" aria-label="Beige" title="Beige"></button><button type="button" class="garment-color" data-garment-color="#9f2630" aria-label="Red" title="Red"></button><button type="button" class="garment-color" data-garment-color="#59634a" aria-label="Olive" title="Olive"></button><button type="button" class="garment-color" data-garment-color="#542536" aria-label="Burgundy" title="Burgundy"></button></div>
+          <label class="control-label" for="artUpload" data-i18n="uploadArt">ЗАВАНТАЖ ЗОБРАЖЕННЯ</label>
+          <input id="artUpload" class="file-input" type="file" accept="image/png,image/jpeg,image/webp">
+          <label class="control-label" for="designText" data-i18n="addText">ДОДАЙ ТЕКСТ</label>
+          <input id="designText" class="designer-input" type="text" maxlength="32" placeholder="YOUR DESIGN" value="YOUR DESIGN">
+          <label class="control-label" for="printColor" data-i18n="printColor">КОЛІР ПРИНТА</label>
+          <div class="color-row"><button type="button" class="color-dot selected" data-color="#d9ad50" aria-label="Gold"></button><button type="button" class="color-dot white-dot" data-color="#f5f3ed" aria-label="White"></button><button type="button" class="color-dot red-dot" data-color="#d94d4d" aria-label="Red"></button><button type="button" class="color-dot blue-dot" data-color="#62b8d8" aria-label="Blue"></button></div>
+          <label class="control-label" for="printSize"><span data-i18n="printSize">РОЗМІР ПРИНТА</span> <output id="sizeValue">35 × 45 см</output></label><p class="print-dimensions" id="printDimensions">Ширина 35 см · Висота 45 см</p>
+          <input id="printSize" class="size-range" type="range" min="10" max="100" value="70" aria-label="Розмір принта">
+          <button class="btn btn-outline reset-design" type="button" id="resetDesign" data-i18n="reset">Скинути макет</button>
+          <div id="sizeBlock"><span class="control-label" data-uk="РОЗМІР" data-en="SIZE">РОЗМІР</span><div class="size-row" id="sizeRow" role="group" aria-label="Size"><button type="button" class="size-chip" data-size-chip="XS">XS</button><button type="button" class="size-chip" data-size-chip="S">S</button><button type="button" class="size-chip" data-size-chip="M">M</button><button type="button" class="size-chip" data-size-chip="L">L</button><button type="button" class="size-chip" data-size-chip="XL">XL</button><button type="button" class="size-chip" data-size-chip="XXL">XXL</button></div></div>
+          <div class="price-card"><span data-uk="Ціна вашого виробу" data-en="Your price">Ціна вашого виробу</span><b id="customPriceValue">—</b><small id="customPrice" aria-live="polite"></small></div>
+          <div class="qty-line"><span class="control-label" data-uk="КІЛЬКІСТЬ" data-en="QUANTITY">КІЛЬКІСТЬ</span><span class="qty"><button type="button" id="qtyMinus" aria-label="-">−</button><b id="qtyValue">1</b><button type="button" id="qtyPlus" aria-label="+">+</button></span></div>
+          <button class="btn btn-gold add-custom" type="button" id="addCustom" data-i18n="addCustom">Додати в замовлення</button>
+          <button class="btn btn-outline export-design" type="button" id="downloadDesign" data-i18n="downloadMockup">Завантажити макет ↓</button>
+                  </div>
+        <div class="preview-column"><div class="preview-top"><span data-i18n="preview">ПОПЕРЕДНІЙ ПЕРЕГЛЯД</span><span>LEON DESIGN / 3D</span></div>
+          <div class="zone-row" id="zoneRow" role="group" aria-label="Зона нанесення принта">
+            <button type="button" class="zone-chip active" data-zone="front" data-i18n="zoneFront">Груди</button>
+            <button type="button" class="zone-chip" data-zone="back" data-i18n="zoneBack">Спина</button>
+            <button type="button" class="zone-chip" data-zone="sleeveL" data-i18n="zoneSleeveL">Лівий рукав</button>
+            <button type="button" class="zone-chip" data-zone="sleeveR" data-i18n="zoneSleeveR">Правий рукав</button>
+            <button type="button" class="zone-chip" data-zone="mug" data-i18n="zoneMug" hidden>Кружка</button>
+          </div>
+          <div class="mannequin-stage" id="mannequinStage">
+            <canvas id="mannequinCanvas" role="img" aria-label="3D-манекен"></canvas>
+            <div class="stage-tools"><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="viewReset" aria-label="Reset view">⟲</button></div>
+            <p class="stage-hint" data-i18n="dragHint">Тягніть, щоб обертати манекен. Торкніться виробу, і принт стане саме в цьому місці.</p>
+            <p class="stage-fallback" id="stageFallback" hidden data-i18n="no3d">3D-перегляд недоступний на цьому пристрої. Спробуйте інший браузер.</p>
+          </div>
+          <button class="btn btn-outline zone-clear" type="button" id="zoneClear" data-i18n="zoneClear">Прибрати принт із цієї зони</button>
+          <p class="preview-caption" data-i18n="previewNote">Це попередній візуальний макет. Фінальний вигляд залежить від виробу та технології друку.</p></div>
+      </div>
+    </section>
+
+    <section class="section prices" id="prices">
+      <div class="section-heading"><div><p class="eyebrow">PRICES</p><h2 data-uk="Ціни на вироби з принтом" data-en="Prices for printed products">Ціни на вироби з принтом</h2></div></div>
+      <p class="section-lead" id="pricesLead"></p>
+      <div class="price-grid"><article class="price-tile"><h3 data-uk="Футболка" data-en="T-shirt">Футболка</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="tee">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="tee" data-uk="Створити" data-en="Design">Створити</button></article><article class="price-tile"><h3 data-uk="Худі" data-en="Hoodie">Худі</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="hoodie">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="hoodie" data-uk="Створити" data-en="Design">Створити</button></article><article class="price-tile"><h3 data-uk="Світшот" data-en="Sweatshirt">Світшот</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="sweatshirt">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="sweatshirt" data-uk="Створити" data-en="Design">Створити</button></article><article class="price-tile"><h3 data-uk="Кружка" data-en="Mug">Кружка</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="mug">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="mug" data-uk="Створити" data-en="Design">Створити</button></article></div>
+    </section>
+
+
 
     <section class="section collections" id="collections">
       <div class="section-heading"><div><p class="eyebrow">EXPLORE THE BRAND</p><h2 data-i18n="collectionsTitle">Обери свій напрям</h2></div><p data-i18n="collectionsDesc">Три способи виразити себе. Один характер.</p></div>
@@ -66,35 +141,80 @@
       </div>
     </section>
 
-    <section class="customizer" id="customizer">
-      <div class="custom-copy"><p class="eyebrow">YOUR IDEA. YOUR DESIGN.</p><h2 data-i18n="customTitle">Створи річ,<br><em>якої ще немає.</em></h2><p data-i18n="customDesc">Завантаж зображення, додай власний текст і створи унікальний принт. Попередній перегляд — перед замовленням.</p><button class="btn btn-gold" id="focusCustomizer" type="button" data-i18n="startDesign">Почати створення ↗</button><small class="note" data-i18n="customNote">Макет можна налаштувати та завантажити для подальшого оформлення замовлення.</small></div>
-      <div class="designer" id="designer">
-        <div class="designer-controls">
-          <label class="control-label" for="garmentType" data-i18n="garment">ОБЕРИ РІЧ</label>
-          <select id="garmentType" class="designer-select"><option value="tee" data-i18n="tshirt">Футболка</option><option value="hoodie" data-i18n="hoodie">Худі</option><option value="mug" data-i18n="mug">Кружка</option></select>
-          <label class="control-label" for="garmentColor" data-i18n="garmentColor">КОЛІР ВИРОБУ</label>
-          <div class="garment-color-row" id="garmentColorOptions"><button type="button" class="garment-color selected" data-garment-color="#17191d" aria-label="Black" title="Black"></button><button type="button" class="garment-color" data-garment-color="#f1f0eb" aria-label="White" title="White"></button><button type="button" class="garment-color" data-garment-color="#17243c" aria-label="Navy" title="Navy"></button><button type="button" class="garment-color" data-garment-color="#85888d" aria-label="Grey" title="Grey"></button><button type="button" class="garment-color" data-garment-color="#c6b69c" aria-label="Beige" title="Beige"></button><button type="button" class="garment-color" data-garment-color="#9f2630" aria-label="Red" title="Red"></button><button type="button" class="garment-color" data-garment-color="#59634a" aria-label="Olive" title="Olive"></button><button type="button" class="garment-color" data-garment-color="#542536" aria-label="Burgundy" title="Burgundy"></button></div>
-          <label class="control-label" for="artUpload" data-i18n="uploadArt">ЗАВАНТАЖ ЗОБРАЖЕННЯ</label>
-          <input id="artUpload" class="file-input" type="file" accept="image/png,image/jpeg,image/webp">
-          <label class="control-label" for="designText" data-i18n="addText">ДОДАЙ ТЕКСТ</label>
-          <input id="designText" class="designer-input" type="text" maxlength="32" placeholder="YOUR DESIGN" value="YOUR DESIGN">
-          <label class="control-label" for="printColor" data-i18n="printColor">КОЛІР ПРИНТА</label>
-          <div class="color-row"><button type="button" class="color-dot selected" data-color="#d9ad50" aria-label="Gold"></button><button type="button" class="color-dot white-dot" data-color="#f5f3ed" aria-label="White"></button><button type="button" class="color-dot red-dot" data-color="#d94d4d" aria-label="Red"></button><button type="button" class="color-dot blue-dot" data-color="#62b8d8" aria-label="Blue"></button></div>
-          <label class="control-label" for="printSize"><span data-i18n="printSize">РОЗМІР ПРИНТА</span> <output id="sizeValue">35 × 45 см</output></label><p class="print-dimensions" id="printDimensions">Ширина 35 см · Висота 45 см</p>
-          <input id="printSize" class="size-range" type="range" min="10" max="100" value="100" aria-label="Розмір принта, максимум 35 на 45 сантиметрів">
-          <button class="btn btn-outline reset-design" type="button" id="resetDesign" data-i18n="reset">Скинути макет</button>
-          <button class="btn btn-gold export-design" type="button" id="downloadDesign" data-i18n="downloadMockup">Завантажити макет ↓</button>
-          <p class="designer-hint" data-i18n="dragHint">Перетягуй принт мишкою або пальцем, щоб змінити його розташування.</p>
-        </div>
-        <div class="preview-column"><div class="preview-top"><span data-i18n="preview">ПОПЕРЕДНІЙ ПЕРЕГЛЯД</span><span>LEON DESIGN / 01</span></div><div class="garment-stage"><div class="preview-garment tee-shape" id="previewGarment"><div class="mug-handle" aria-hidden="true"></div><div class="print-area" id="printArea"><img id="uploadedArtwork" alt="" hidden><span id="previewText">YOUR DESIGN</span></div></div></div><p class="preview-caption" data-i18n="previewNote">Це попередній візуальний макет. Фінальний вигляд залежить від виробу та технології друку.</p></div>
+    <section class="section gallery" id="gallery">
+      <div class="section-heading"><div><p class="eyebrow">GALLERY</p><h2 data-uk="Приклади макетів" data-en="Design examples">Приклади макетів</h2></div></div>
+      <p class="section-lead" data-uk="Так можуть виглядати ваші вироби. Натисніть на макет, щоб відкрити його в конструкторі й змінити під себе." data-en="This is how your products can look. Tap a mock-up to open it in the designer and make it yours.">Так можуть виглядати ваші вироби. Натисніть на макет, щоб відкрити його в конструкторі й змінити під себе.</p>
+      <div class="g-filters" id="galleryFilters" role="group" aria-label="Filter">
+        <button type="button" class="g-filter active" data-filter="all" data-uk="Усі" data-en="All">Усі</button>
+        <button type="button" class="g-filter" data-filter="tee" data-uk="Футболки" data-en="T-shirts">Футболки</button>
+        <button type="button" class="g-filter" data-filter="hoodie" data-uk="Худі" data-en="Hoodies">Худі</button>
+        <button type="button" class="g-filter" data-filter="sweatshirt" data-uk="Світшоти" data-en="Sweatshirts">Світшоти</button>
+        <button type="button" class="g-filter" data-filter="mug" data-uk="Кружки" data-en="Mugs">Кружки</button>
       </div>
+      <div class="g-grid" id="galleryGrid"></div>
     </section>
+
 
     <section class="section customer-reviews" id="reviews"><div class="section-heading"><div><p class="eyebrow">REAL PEOPLE · REAL LEON</p><h2><span class="section-icon" aria-hidden="true">★</span> <span data-i18n="reviewsHeading">Відгуки покупців</span></h2></div><p data-i18n="reviewsDesc">Фото та враження тих, хто вже обрав LEON OF PRINT.</p></div><div class="public-review-grid" id="publicReviewList"><p class="account-muted">Відгуки покупців з’являться тут після публікації.</p></div></section>
     <section class="benefits"><div><b>01</b><h3 data-i18n="quality">Якість у деталях</h3><p data-i18n="qualityDesc">Речі, які хочеться носити.</p></div><div><b>02</b><h3 data-i18n="identity">Твоя індивідуальність</h3><p data-i18n="identityDesc">Дизайн починається з тебе.</p></div><div><b>03</b><h3 data-i18n="delivery">Доставка по світу</h3><p data-i18n="deliveryDesc">Україна та міжнародні замовлення.</p></div></section>
-  </main>
+  
+        <section class="section care" id="care">
+      <div class="section-heading"><div><p class="eyebrow">CARE</p><h2 data-uk="Догляд за принтами" data-en="Print care">Догляд за принтами</h2></div></div>
+      <p class="section-lead" data-uk="Загальні поради, щоб принт довго залишався яскравим. Орієнтуйтеся також на етикетку виробу." data-en="General tips to keep your print vivid. Also follow the care label of the garment.">Загальні поради, щоб принт довго залишався яскравим. Орієнтуйтеся також на етикетку виробу.</p>
+      <div class="care-grid">
+        <article class="care-card"><h3><span aria-hidden="true">♨</span> <span data-uk="Прання" data-en="Washing">Прання</span></h3>
+      <p class="care-do" data-uk="Рекомендуємо" data-en="Recommended">Рекомендуємо</p><ul><li data-uk="Вивертайте виріб навиворіт" data-en="Turn the garment inside out">Вивертайте виріб навиворіт</li><li data-uk="30 °C, делікатний режим" data-en="30 °C, gentle cycle">30 °C, делікатний режим</li><li data-uk="М’який рідкий засіб" data-en="Mild liquid detergent">М’який рідкий засіб</li></ul>
+      <p class="care-dont" data-uk="Не рекомендуємо" data-en="Avoid">Не рекомендуємо</p><ul><li data-uk="Відбілювачі та плямовивідники" data-en="Bleach and stain removers">Відбілювачі та плямовивідники</li><li data-uk="Гаряча вода" data-en="Hot water">Гаряча вода</li><li data-uk="Сильне віджимання" data-en="Hard wringing">Сильне віджимання</li></ul></article>
+        <article class="care-card"><h3><span aria-hidden="true">♦</span> <span data-uk="Прасування" data-en="Ironing">Прасування</span></h3>
+      <p class="care-do" data-uk="Рекомендуємо" data-en="Recommended">Рекомендуємо</p><ul><li data-uk="Прасуйте з виворіту" data-en="Iron from the inside">Прасуйте з виворіту</li><li data-uk="Помірна температура" data-en="Moderate temperature">Помірна температура</li></ul>
+      <p class="care-dont" data-uk="Не рекомендуємо" data-en="Avoid">Не рекомендуємо</p><ul><li data-uk="Прасувати просто по принту" data-en="Ironing directly on the print">Прасувати просто по принту</li><li data-uk="Відпарювання по принту" data-en="Steaming the print">Відпарювання по принту</li></ul></article>
+        <article class="care-card"><h3><span aria-hidden="true">☼</span> <span data-uk="Сушіння та зберігання" data-en="Drying and storage">Сушіння та зберігання</span></h3>
+      <p class="care-do" data-uk="Рекомендуємо" data-en="Recommended">Рекомендуємо</p><ul><li data-uk="Сушіть розправленим, в тіні" data-en="Dry flat or hung, in the shade">Сушіть розправленим, в тіні</li><li data-uk="Зберігайте складеним, у сухому місці" data-en="Store folded in a dry place">Зберігайте складеним, у сухому місці</li></ul>
+      <p class="care-dont" data-uk="Не рекомендуємо" data-en="Avoid">Не рекомендуємо</p><ul><li data-uk="Барабанна сушка на високій температурі" data-en="Tumble drying on high heat">Барабанна сушка на високій температурі</li><li data-uk="Тривале пряме сонце" data-en="Long direct sunlight">Тривале пряме сонце</li><li data-uk="Зберігання вологим" data-en="Storing while damp">Зберігання вологим</li></ul></article>
+        <article class="care-card"><h3><span aria-hidden="true">☕</span> <span data-uk="Кружки" data-en="Mugs">Кружки</span></h3>
+      <p class="care-do" data-uk="Рекомендуємо" data-en="Recommended">Рекомендуємо</p><ul><li data-uk="Мийте м’яким засобом" data-en="Wash with a mild detergent">Мийте м’яким засобом</li><li data-uk="М’яка губка" data-en="Soft sponge">М’яка губка</li></ul>
+      <p class="care-dont" data-uk="Не рекомендуємо" data-en="Avoid">Не рекомендуємо</p><ul><li data-uk="Жорсткі абразиви та металеві губки" data-en="Harsh abrasives and metal scourers">Жорсткі абразиви та металеві губки</li><li data-uk="Різкі перепади температур" data-en="Sudden temperature changes">Різкі перепади температур</li></ul></article>
+      </div>
+    </section>
 
-  <footer class="footer"><a class="logo" href="#">LEON<span>OF</span>PRINT<i>®</i></a><p data-i18n="footerLine">Твій стиль. Твої правила. Твій LEON.</p><div><a href="#collections">CATALOG</a><a href="#design">CUSTOM DESIGN</a><a href="mailto:hello@leonofprint.com">CONTACT</a></div><small>© 2026 LEON OF PRINT. ALL RIGHTS RESERVED.</small></footer>
+    <section class="section pay-delivery" id="delivery">
+      <div class="section-heading"><div><p class="eyebrow">PAYMENT & DELIVERY</p><h2 data-uk="Оплата та доставка" data-en="Payment and delivery">Оплата та доставка</h2></div></div>
+      <div class="pd-grid">
+        <article class="pd-card"><h3 data-uk="Оплата" data-en="Payment">Оплата</h3><ul>
+          <li data-uk="Передоплата онлайн карткою на захищеній сторінці платіжного сервісу" data-en="Prepayment online by card on the payment provider’s secure page">Передоплата онлайн карткою на захищеній сторінці платіжного сервісу</li>
+          <li data-uk="Решту суми сплачуєте при отриманні" data-en="You pay the rest on delivery">Решту суми сплачуєте при отриманні</li>
+          <li data-uk="Дані картки на нашому сайті не вводяться й не зберігаються" data-en="Card details are never entered or stored on our site">Дані картки на нашому сайті не вводяться й не зберігаються</li></ul></article>
+        <article class="pd-card"><h3 data-uk="Доставка" data-en="Delivery">Доставка</h3><ul>
+          <li data-uk="Нова пошта: відділення, поштомат або кур’єр" data-en="Nova Post: branch, parcel locker or courier">Нова пошта: відділення, поштомат або кур’єр</li>
+          <li data-uk="Укрпошта: відділення" data-en="Ukrposhta: branch">Укрпошта: відділення</li>
+          <li data-uk="Міжнародна доставка" data-en="International shipping">Міжнародна доставка</li>
+          <li data-uk="Спосіб доставки обираєте під час оформлення" data-en="You choose the method at checkout">Спосіб доставки обираєте під час оформлення</li></ul></article>
+      </div>
+    </section>
+
+    <section class="section business" id="business">
+      <div class="section-heading"><div><p class="eyebrow">TEAMS & EVENTS</p><h2 data-uk="Для будь-яких подій" data-en="For any occasion">Для будь-яких подій</h2></div></div>
+      <ul class="event-chips"><li><span aria-hidden="true">🎂</span><b data-uk="День народження" data-en="Birthday">День народження</b></li><li><span aria-hidden="true">🏢</span><b data-uk="Корпоратив" data-en="Company event">Корпоратив</b></li><li><span aria-hidden="true">⚽</span><b data-uk="Команда чи клуб" data-en="Team or club">Команда чи клуб</b></li><li><span aria-hidden="true">💍</span><b data-uk="Весілля та дівич-вечір" data-en="Wedding and parties">Весілля та дівич-вечір</b></li><li><span aria-hidden="true">🎁</span><b data-uk="Подарунок" data-en="Gift">Подарунок</b></li><li><span aria-hidden="true">🎤</span><b data-uk="Фестиваль і концерт" data-en="Festival and concert">Фестиваль і концерт</b></li><li><span aria-hidden="true">🎓</span><b data-uk="Випуск" data-en="Graduation">Випуск</b></li><li><span aria-hidden="true">🐾</span><b data-uk="Для вас і вашого улюбленця" data-en="For you and your pet">Для вас і вашого улюбленця</b></li></ul>
+      <div class="biz-card"><div><h3 data-uk="Потрібен великий тираж для команди або бренду?" data-en="Need a bigger run for a team or brand?">Потрібен великий тираж для команди або бренду?</h3><p data-uk="Напишіть нам: обговоримо кількість, вироби й умови індивідуально." data-en="Contact us and we will discuss quantity, products and terms individually.">Напишіть нам: обговоримо кількість, вироби й умови індивідуально.</p></div>
+        <div class="biz-actions"><a class="btn btn-gold tg-link" href="#" target="_blank" rel="noopener" hidden>Telegram ↗</a><a class="btn btn-outline mail-link" href="#" hidden data-uk="Написати на пошту" data-en="Send an email">Написати на пошту</a></div></div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="section-heading"><div><p class="eyebrow">QUESTIONS</p><h2 data-uk="Відповіді на головне" data-en="Quick answers">Відповіді на головне</h2></div><a class="text-link tg-link" href="#" target="_blank" rel="noopener" hidden>Telegram ↗</a></div>
+      <div class="faq-search"><input id="faqSearch" type="search" class="designer-input" placeholder="Пошук по питаннях" aria-label="Search" autocomplete="off"><p class="faq-empty" id="faqEmpty" hidden data-uk="Нічого не знайдено. Спробуйте інше слово." data-en="Nothing found. Try another word.">Нічого не знайдено. Спробуйте інше слово.</p></div>
+      <div class="faq-list">
+        <details><summary data-uk="Куди можна нанести принт?" data-en="Where can I place a print?">Куди можна нанести принт?</summary><p data-uk="На груди, спину та обидва рукави, причому одразу в кількох зонах. На кружці принт йде навколо чашки." data-en="On the chest, back and both sleeves, in several areas at once. On a mug the print wraps around the cup.">На груди, спину та обидва рукави, причому одразу в кількох зонах. На кружці принт йде навколо чашки.</p></details>
+        <details><summary data-uk="Скільки це коштує?" data-en="How much does it cost?">Скільки це коштує?</summary><p id="faqPrice" data-uk="" data-en=""></p></details>
+        <details><summary data-uk="Як відбувається оплата?" data-en="How does payment work?">Як відбувається оплата?</summary><p data-uk="Спочатку ви вносите передоплату онлайн карткою на захищеній сторінці платіжного сервісу, а решту сплачуєте при отриманні. Дані картки на нашому сайті не вводяться." data-en="First you pay the prepayment online by card on the payment provider’s secure page, and the rest on delivery. Card details are never entered on our site.">Спочатку ви вносите передоплату онлайн карткою на захищеній сторінці платіжного сервісу, а решту сплачуєте при отриманні. Дані картки на нашому сайті не вводяться.</p></details>
+        <details><summary data-uk="Які файли підійдуть для принта?" data-en="Which files work for a print?">Які файли підійдуть для принта?</summary><p data-uk="PNG, JPG або WebP. Найкраще виглядає велике зображення, а PNG із прозорим тлом дає найчистіший результат. Дуже великі файли сайт зменшує автоматично." data-en="PNG, JPG or WebP. A large image looks best and a PNG with a transparent background gives the cleanest result. Very large files are reduced automatically.">PNG, JPG або WebP. Найкраще виглядає велике зображення, а PNG із прозорим тлом дає найчистіший результат. Дуже великі файли сайт зменшує автоматично.</p></details>
+        <details><summary data-uk="Чи побачу я, як виглядатиме виріб?" data-en="Will I see the result before ordering?">Чи побачу я, як виглядатиме виріб?</summary><p data-uk="Так. У 3D можна крутити виріб і дивитися кожну зону. Макет з усіх зон, розмір принта й ваш файл надходять до нас разом із замовленням." data-en="Yes. In 3D you can rotate the product and check every area. The mock-up of each area, the print size and your file reach us with the order.">Так. У 3D можна крутити виріб і дивитися кожну зону. Макет з усіх зон, розмір принта й ваш файл надходять до нас разом із замовленням.</p></details>
+        <details><summary data-uk="Як відбувається доставка?" data-en="How is it delivered?">Як відбувається доставка?</summary><p data-uk="Нова пошта (відділення, поштомат або кур’єр), Укрпошта та міжнародна доставка. Спосіб обираєте під час оформлення." data-en="Nova Post (branch, parcel locker or courier), Ukrposhta and international shipping. You choose the method at checkout.">Нова пошта (відділення, поштомат або кур’єр), Укрпошта та міжнародна доставка. Спосіб обираєте під час оформлення.</p></details>
+              <details><summary data-uk="Чи можна замовити лише одну річ?" data-en="Can I order just one piece?">Чи можна замовити лише одну річ?</summary><p data-uk="Так, мінімальної партії немає." data-en="Yes, there is no minimum batch.">Так, мінімальної партії немає.</p></details><details><summary data-uk="Які розміри є?" data-en="Which sizes are available?">Які розміри є?</summary><p data-uk="Для одягу: XS, S, M, L, XL, XXL. Розмір обираєте в конструкторі або в кошику." data-en="For clothing: XS, S, M, L, XL, XXL. You choose the size in the designer or in the cart.">Для одягу: XS, S, M, L, XL, XXL. Розмір обираєте в конструкторі або в кошику.</p></details><details><summary data-uk="Колір на екрані збігається з кольором виробу?" data-en="Does the colour on screen match the product?">Колір на екрані збігається з кольором виробу?</summary><p data-uk="Кольори на екрані можуть трохи відрізнятися від реальних через налаштування монітора й особливості тканини." data-en="Colours on a screen can differ slightly from the real ones because of display settings and fabric.">Кольори на екрані можуть трохи відрізнятися від реальних через налаштування монітора й особливості тканини.</p></details><details><summary data-uk="Як доглядати за принтом?" data-en="How do I care for the print?">Як доглядати за принтом?</summary><p data-uk="Загальні поради зібрані в розділі «Догляд за принтами» вище на сторінці." data-en="General tips are collected in the “Print care” section higher on the page.">Загальні поради зібрані в розділі «Догляд за принтами» вище на сторінці.</p></details>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer"><a class="logo" href="#">LEON<span>OF</span>PRINT<i>®</i></a><p data-i18n="footerLine">Твій стиль. Твої правила. Твій LEON.</p><div><a href="#collections">CATALOG</a><a href="#faq">FAQ</a><a class="tg-link" href="#" target="_blank" rel="noopener" hidden>TELEGRAM</a><a href="#design">CUSTOM DESIGN</a><a href="mailto:hello@leonofprint.com">CONTACT</a></div><small>© 2026 LEON OF PRINT. ALL RIGHTS RESERVED.</small></footer>
 
   <div class="cart-backdrop" id="cartBackdrop"></div><aside class="cart-drawer" id="cartDrawer"><button class="close-cart" id="cartClose" type="button" aria-label="Close cart">×</button><p class="eyebrow">YOUR SELECTION</p><h2 data-i18n="yourCart">Твій кошик</h2><div id="cartItems" class="cart-items"><p data-i18n="emptyCart">Поки що тут порожньо.</p></div><div class="cart-bottom"><p><span data-i18n="total">Разом</span><b id="cartTotal">₴ 0</b></p><button class="btn btn-gold" id="checkout" type="button" data-i18n="checkout">Перейти до оформлення</button><small data-i18n="checkoutNote">Передоплату вносять онлайн, залишок оплачується при отриманні.</small></div></aside>
 
@@ -111,7 +231,7 @@
       <label><span data-i18n="coName">Ім’я та прізвище</span><input class="designer-input" name="name" required autocomplete="name" maxlength="80"></label>
       <div class="co-row"><label><span data-i18n="coPhone">Телефон</span><input class="designer-input" name="phone" type="tel" required autocomplete="tel" placeholder="+380" maxlength="20"></label>
       <label><span>Email</span><input class="designer-input" name="email" type="email" required autocomplete="email" placeholder="name@example.com" maxlength="120"></label></div>
-      <label><span data-i18n="coDelivery">Доставка</span><select class="designer-select" name="delivery" required><option>Нова пошта — відділення</option><option>Нова пошта — поштомат</option><option>Нова пошта — кур’єр</option><option>Укрпошта — відділення</option><option>International / Міжнародна доставка</option></select></label>
+      <fieldset class="co-delivery"><legend data-i18n="coDelivery">Доставка</legend><div class="co-opts"><label class="co-opt"><input type="radio" name="delivery" value="Нова пошта — відділення" checked><span><b data-uk="Відділення" data-en="Nova Post branch">Відділення</b><small>Nova Post</small></span></label><label class="co-opt"><input type="radio" name="delivery" value="Нова пошта — поштомат"><span><b data-uk="Поштомат" data-en="Parcel locker">Поштомат</b><small>Nova Post</small></span></label><label class="co-opt"><input type="radio" name="delivery" value="Нова пошта — кур’єр"><span><b data-uk="Кур’єр" data-en="Courier">Кур’єр</b><small>Nova Post</small></span></label><label class="co-opt"><input type="radio" name="delivery" value="Укрпошта — відділення"><span><b data-uk="Укрпошта" data-en="Ukrposhta">Укрпошта</b><small>Ukrposhta</small></span></label><label class="co-opt"><input type="radio" name="delivery" value="International / Міжнародна доставка"><span><b data-uk="Міжнародна" data-en="International">Міжнародна</b><small></small></span></label></div></fieldset>
       <div class="co-row"><label class="geo-wrap"><span data-i18n="coCity">Місто</span><input class="designer-input" name="city" required autocomplete="address-level2" maxlength="80"></label>
       <label class="geo-wrap"><span data-i18n="coAddress">Відділення або адреса</span><input class="designer-input" name="address" required autocomplete="street-address" maxlength="160"></label></div>
       <a class="co-map-link" id="coMapLink" href="#" target="_blank" rel="noopener" hidden data-i18n="coMap">Перевірити адресу на карті ↗</a>
@@ -168,11 +288,11 @@
     <div id="adminDashboard" hidden>
       <p class="eyebrow">LEON CONTROL CENTER</p><h2>Адмін-панель</h2>
       <p class="account-warning">ДЕМО-ІНТЕРФЕЙС. Реальні зміни не публікуються й поки зберігаються лише в браузері.</p>
-      <div class="admin-grid"><button class="admin-tile" data-admin-tab="products">Товари та склад <b id="adminProductCount">4</b></button><button class="admin-tile" data-admin-tab="orders">Замовлення <b>0</b></button><button class="admin-tile" data-admin-tab="reviews">Відгуки <b id="adminReviewCount">0</b></button><button class="admin-tile" data-admin-tab="production">Терміни виготовлення</button><button class="admin-tile" data-admin-tab="content">Контент сайту</button><button class="admin-tile" data-admin-tab="settings">Налаштування</button></div>
+      <div class="admin-grid"><button class="admin-tile" data-admin-tab="products">Товари та склад <b id="adminProductCount">4</b></button><button class="admin-tile" data-admin-tab="orders">Замовлення <b id="adminOrderCount">0</b></button><button class="admin-tile" data-admin-tab="reviews">Відгуки <b id="adminReviewCount">0</b></button><button class="admin-tile" data-admin-tab="production">Терміни виготовлення</button><button class="admin-tile" data-admin-tab="content">Контент сайту</button><button class="admin-tile" data-admin-tab="settings">Налаштування</button></div>
       <div class="dash-card admin-section" id="adminProducts"><h3>Товари та склад</h3><p class="account-muted">Додавайте товари, керуйте залишками та окремо вимикайте розміри, яких немає в продажу.</p><div id="adminProductList"></div><h4>Додати товар</h4><input class="designer-input" id="newProductName" placeholder="Назва товару"><input class="designer-input" id="newProductPrice" type="number" min="0" placeholder="Ціна в UAH"><select class="designer-select" id="newProductCategory"><option>LEON BLANK</option><option>LEON PRINT</option><option>LEON DESIGN</option></select><label>Тип товару<select class="designer-select" id="newProductType"><option value="regular">Звичайний товар</option><option value="handpaint">Одяг з ручним розписом</option><option value="customprint">Принт на замовлення</option></select></label><label>Розміри через кому<input class="designer-input" id="newProductSizes" value="XS, S, M, L, XL, XXL" placeholder="XS, S, M, L, XL"></label><label>Кольори через кому<input class="designer-input" id="newProductColors" value="Чорний, Білий" placeholder="Чорний, Білий"></label><label>Загальний залишок на складі<input class="designer-input" id="newProductStock" type="number" min="0" value="0"></label><button class="btn btn-gold" id="addProduct" type="button">Додати товар до каталогу (демо)</button></div>
       <div class="dash-card admin-section" id="adminProduction" hidden><h3>Терміни виготовлення</h3><p class="account-muted">Ці значення будуть показуватися покупцеві в картці товару та під час оформлення.</p><label>Принт на замовлення — від (днів)<input class="designer-input" id="customPrintMin" type="number" min="0" value="3"></label><label>Принт на замовлення — до (днів)<input class="designer-input" id="customPrintMax" type="number" min="0" value="5"></label><label>Ручний розпис — від (днів)<input class="designer-input" id="handPaintMin" type="number" min="0" value="5"></label><label>Ручний розпис — до (днів)<input class="designer-input" id="handPaintMax" type="number" min="0" value="10"></label><h4>Максимальний габарит нанесення принта на одяг</h4><p class="account-muted">Граничні значення: ширина до 35 см, висота до 45 см. Менші значення дозволені; перевищити ліміт не можна.</p><label>Ширина принта (см)<input class="designer-input" id="printWidthCm" type="number" min="1" max="35" step="0.5" value="35"></label><label>Висота принта (см)<input class="designer-input" id="printHeightCm" type="number" min="1" max="45" step="0.5" value="45"></label><button class="btn btn-gold" type="button" id="saveProduction">Зберегти терміни (демо)</button></div>
       <div class="dash-card admin-section" id="adminReviews" hidden><h3>Відгуки покупців</h3><p class="account-muted">Додавайте відгуки з фото, публікуйте їх на сайті або приховуйте до перевірки.</p><div id="adminReviewList"></div><h4>Додати відгук</h4><input class="designer-input" id="reviewAuthor" placeholder="Ім’я покупця"><select class="designer-select" id="reviewRating"><option value="5">5 зірок</option><option value="4">4 зірки</option><option value="3">3 зірки</option><option value="2">2 зірки</option><option value="1">1 зірка</option></select><textarea class="designer-input" id="reviewText" rows="3" placeholder="Текст відгуку"></textarea><label>Фото товару / відгуку<input class="designer-input" id="reviewPhoto" type="file" accept="image/*"></label><label class="setting-check"><input id="reviewPublished" type="checkbox" checked> Опублікувати відгук на сайті</label><button class="btn btn-gold" type="button" id="addReview">Додати відгук (демо)</button></div>
-      <div class="dash-card admin-section" id="adminOrders" hidden><h3>Замовлення</h3><p class="account-muted">Список замовлень з’явиться після підключення бази даних та оформлення checkout.</p></div>
+      <div class="dash-card admin-section" id="adminOrders" hidden><h3>Замовлення</h3><p class="account-muted">Замовлення з сайту: контакти, склад, зони нанесення принта, розміри, макети та файл принта від покупця.</p><button class="btn btn-outline" type="button" id="refreshOrders">Оновити список</button><p class="auth-status" id="adminOrderStatus" role="status" aria-live="polite"></p><div id="adminOrderList"></div></div>
       <div class="dash-card admin-section" id="adminContent" hidden><h3>Редагування головного слогана</h3><label>Українська версія<input class="designer-input" id="sloganUk" value="Твій стиль. Твої правила. Твій LEON."></label><label>English version<input class="designer-input" id="sloganEn" value="Your Style. Your Rules. Your LEON."></label><button class="btn btn-gold" id="saveSlogans" type="button">Зберегти текст (демо)</button></div>
       <div class="dash-card admin-section" id="adminSettings" hidden><h3>Налаштування магазину</h3><p class="account-muted">Оберіть доступні методи для демонстрації. Реальні платежі та створення накладних потребують API-підключення.</p>
         <h4>Способи оплати</h4>
@@ -187,6 +307,8 @@
       <button class="text-link logout-demo" id="logoutAdmin" type="button">Вийти</button>
     </div>
   </section>
+  <script src="three.min.js"></script>
+  <script src="mannequin.js"></script>
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>

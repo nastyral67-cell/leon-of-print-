@@ -1,0 +1,9 @@
+{
+  "name": "leon-of-print",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LEON OF PRINT storefront with Netlify Functions",
+  "dependencies": {
+    "@netlify/blobs": "8.2.0"
+  }
+}

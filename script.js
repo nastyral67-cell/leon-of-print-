@@ -3,26 +3,36 @@ uk:{announcement:"Безкоштовна консультація щодо ін�
 en:{announcement:"Free consultation for your custom design",catalog:"Catalog",cart:"Cart",heroTitle:"YOUR STYLE.<br>YOUR RULES.<br><em>YOUR LEON.</em>",heroSub:"Create your own look. Choose ready-made designs or personalize apparel your way.",shopNow:"Explore collection",makeDesign:"Create a design",collectionsTitle:"Choose your direction",collectionsDesc:"Four ways to express yourself. One identity.",handPaintNav:"Hand painting",reviewsNav:"Reviews",handPaintTitle:"HAND<br>PAINTED",handPaintDesc:"Apparel with unique hand-painted artwork.",reviewsHeading:"Customer reviews",reviewsDesc:"Photos and stories from people who chose LEON OF PRINT.",blankDesc:"A clean base. Your style.",printDesc:"Ready-made designs with attitude.",designDesc:"Your idea. Your print.",featured:"Featured pieces",allProducts:"All categories ↗",customTitle:"Create a piece,<br><em>that doesn't exist yet.</em>",customDesc:"Upload an image, add your own text and create a unique print. Preview it before ordering.",startDesign:"Start creating ↗",customNote:"Customize your mockup and download it for the next ordering step.",quality:"Quality in details",qualityDesc:"Pieces you'll want to wear.",identity:"Your individuality",identityDesc:"Design starts with you.",delivery:"Worldwide delivery",deliveryDesc:"Ukraine and international orders.",footerLine:"Your style. Your rules. Your LEON.",yourCart:"Your cart",emptyCart:"Your cart is empty for now.",total:"Total",checkout:"Proceed to checkout",checkoutNote:"The prepayment is paid online, the rest on delivery.",garment:"CHOOSE A PRODUCT",garmentColor:"PRODUCT COLOR",tshirt:"T-shirt",hoodie:"Hoodie",mug:"Mug",mugProduct:"LEON Core Mug",mugProductDesc:"Ceramic · Custom print",uploadArt:"UPLOAD AN IMAGE",addText:"ADD TEXT",printColor:"PRINT COLOR",printSize:"PRINT SIZE",reset:"Reset design",downloadMockup:"Download mockup ↓",dragHint:"Drag the print with your mouse or finger to reposition it.",preview:"LIVE PREVIEW",previewNote:"This is a visual mockup. The final result depends on the garment and print technology."}
 };
 translations.uk.account="КАБІНЕТ";translations.en.account="ACCOUNT";
+Object.assign(translations.uk,{announcement:"Передоплата онлайн, решта при отриманні · доставка по Україні та світу",makeDesign:"Створити дизайн у 3D",addCustom:"Додати в замовлення",sweatshirt:"Світшот",zoneFront:"Груди",zoneBack:"Спина",zoneSleeveL:"Лівий рукав",zoneSleeveR:"Правий рукав",zoneMug:"Кружка",zoneClear:"Прибрати принт із цієї зони",no3d:"3D-перегляд недоступний на цьому пристрої. Спробуйте інший браузер.",dragHint:"Тягніть, щоб обертати манекен. Торкніться виробу, і принт стане саме в цьому місці: груди, спина або рукав.",previewNote:"Це попередній 3D-макет. Фінальний вигляд залежить від виробу та технології друку."});
+Object.assign(translations.en,{announcement:"Prepay online, pay the rest on delivery · shipping across Ukraine and worldwide",makeDesign:"Design it in 3D",addCustom:"Add to order",sweatshirt:"Sweatshirt",zoneFront:"Chest",zoneBack:"Back",zoneSleeveL:"Left sleeve",zoneSleeveR:"Right sleeve",zoneMug:"Mug",zoneClear:"Remove print from this area",no3d:"3D preview is not available on this device. Try another browser.",dragHint:"Drag to rotate the mannequin. Tap the product to place the print right there: chest, back or sleeve.",previewNote:"This is a preview 3D mock-up. The final look depends on the product and print technology."});
 Object.assign(translations.uk,{coTitle:"Оформлення замовлення",coName:"Ім’я та прізвище",coPhone:"Телефон",coDelivery:"Доставка",coCity:"Місто",coAddress:"Відділення або адреса",coComment:"Коментар (необов’язково)",coPrepay:"Передоплата сьогодні",coRest:"Залишок при отриманні",coPay:"Сплатити передоплату",coNote:"Оплата карткою відбувається на захищеній сторінці WayForPay. Дані картки на цьому сайті не вводяться й не зберігаються.",payNotice:"Дякуємо! Ми перевіряємо оплату, підтвердження надійде на вашу пошту. Якщо оплата не пройшла, оформіть замовлення ще раз.",coMap:"Перевірити адресу на карті ↗"});
 Object.assign(translations.en,{coTitle:"Checkout",coName:"Full name",coPhone:"Phone",coDelivery:"Delivery",coCity:"City",coAddress:"Branch or address",coComment:"Comment (optional)",coPrepay:"Prepayment today",coRest:"Balance on delivery",coPay:"Pay prepayment",coNote:"Card payment happens on the secure WayForPay page. Card details are never entered or stored on this site.",payNotice:"Thank you! We are confirming your payment and will email you. If the payment did not go through, please place the order again.",coMap:"Check the address on the map ↗"});
 const $=s=>document.querySelector(s);
 const lang=()=>$("#language").value;
 const t=(uk,en)=>lang()==="uk"?uk:en;
 const money=n=>"₴ "+Number(n||0).toLocaleString("uk-UA");
+const SIZES=["XS","S","M","L","XL","XXL"];
+const needsSizeFor=name=>!/кружк|mug|чашк/i.test(String(name));
+const cartCount=()=>cart.reduce((a,x)=>a+x.qty,0);
 let cart=[];
-try{const saved=JSON.parse(localStorage.getItem("leonCart")||"[]");if(Array.isArray(saved))cart=saved.filter(x=>x&&typeof x.name==="string").map(x=>({name:x.name,price:Number(x.price)||0}))}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem("leonCart")||"[]");if(Array.isArray(saved))cart=saved.filter(x=>x&&typeof x.name==="string").map(x=>({name:x.name,price:Number(x.price)||0,qty:Math.min(99,Math.max(1,Number(x.qty)||1)),size:SIZES.includes(x.size)?x.size:"",needsSize:!!x.needsSize,custom:x.custom&&Array.isArray(x.custom.files)?x.custom:undefined}))}catch(e){}
 function renderCart(){
-  $("#cartCount").textContent=cart.length;
-  $("#cartItems").innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-row"><span>${safeText(x.name)}</span><span class="cart-price">${money(x.price)} <button type="button" aria-label="Remove item" data-remove="${i}" style="background:none;border:0;color:#d9ad50;cursor:pointer;font-size:18px;margin-left:8px">×</button></span></div>`).join(""):`<p>${translations[lang()].emptyCart}</p>`;
-  $("#cartTotal").textContent=money(cart.reduce((a,x)=>a+x.price,0));
-  try{localStorage.setItem("leonCart",JSON.stringify(cart))}catch(e){}
+  $("#cartCount").textContent=cartCount();
+  $("#cartItems").innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-row"><div class="cart-main"><span class="cart-name">${safeText(x.name)}</span>${x.custom?`<small class="cart-sub">${safeText(zonesSummary(x.custom))}</small>`:""}<div class="cart-opts">${x.needsSize?`<select class="cart-size${x.size?"":" need"}" data-size="${i}" aria-label="${t("Розмір","Size")}"><option value="">${t("Розмір","Size")}</option>${SIZES.map(s=>`<option${s===x.size?" selected":""}>${s}</option>`).join("")}</select>`:""}<span class="qty"><button type="button" data-qty="${i}" data-d="-1" aria-label="-">−</button><b>${x.qty}</b><button type="button" data-qty="${i}" data-d="1" aria-label="+">+</button></span></div></div><span class="cart-price">${money(x.price*x.qty)} <button type="button" aria-label="Remove item" data-remove="${i}" style="background:none;border:0;color:#d9ad50;cursor:pointer;font-size:18px;margin-left:8px">×</button></span></div>`).join(""):`<p>${translations[lang()].emptyCart}</p>`;
+  $("#cartTotal").textContent=money(cart.reduce((a,x)=>a+x.price*x.qty,0));
+  try{localStorage.setItem("leonCart",JSON.stringify(cart))}catch(e){try{localStorage.setItem("leonCart",JSON.stringify(cart.filter(x=>!x.custom)))}catch(e2){}}
 }
+function contactHint(){const c=window.LEON_CONFIG||{};return c.contactEmail?": "+c.contactEmail:(c.telegramUrl?": "+c.telegramUrl:"")}
+function zonesSummary(c){return (c.zones||[]).map(z=>`${z.label} ${z.wCm}×${z.hCm}`).join(" · ")+" "+t("см","cm")}
 document.addEventListener("click",e=>{
   const add=e.target.closest("[data-add]");
-  if(add){cart.push({name:add.dataset.add,price:Number(add.dataset.price)||0});renderCart();add.textContent="✓";setTimeout(()=>add.textContent="+",700)}
+  if(add){const nm=add.dataset.add,ex=cart.find(x=>!x.custom&&x.name===nm);if(ex)ex.qty=Math.min(99,ex.qty+1);else cart.push({name:nm,price:Number(add.dataset.price)||0,qty:1,size:"",needsSize:needsSizeFor(nm)});renderCart();add.textContent="✓";setTimeout(()=>add.textContent="+",700)}
   const rem=e.target.closest("[data-remove]");
   if(rem){cart.splice(+rem.dataset.remove,1);renderCart()}
+  const q=e.target.closest("[data-qty]");
+  if(q){const it=cart[+q.dataset.qty];if(it){it.qty=Math.min(99,Math.max(1,it.qty+Number(q.dataset.d)));renderCart()}}
 });
+document.addEventListener("change",e=>{const s=e.target.closest("[data-size]");if(s&&cart[+s.dataset.size]){cart[+s.dataset.size].size=s.value;renderCart()}});
 function toggleCart(open){$("#cartDrawer").classList.toggle("open",open);$("#cartBackdrop").classList.toggle("open",open)}
 $("#cartOpen").addEventListener("click",()=>toggleCart(true));$("#cartClose").addEventListener("click",()=>toggleCart(false));$("#cartBackdrop").addEventListener("click",()=>toggleCart(false));const mainNav=$("#mainNav"),menuBtn=$("#menuToggle");
 function setMenu(open){mainNav.classList.toggle("show",open);menuBtn.setAttribute("aria-expanded",String(open))}
@@ -31,16 +41,16 @@ mainNav.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){toggleCart(false);closeAccount();closeCheckout();setMenu(false)}});
 function applyLanguage(l){document.documentElement.lang=l;document.querySelectorAll("[data-i18n]").forEach(el=>{const val=translations[l][el.dataset.i18n];if(val)el.innerHTML=val});document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=l==="en"?el.dataset.en:el.dataset.uk});renderCart();updatePrint();try{localStorage.setItem("leonLang",l)}catch(e){}}
 $("#language").addEventListener("change",e=>applyLanguage(e.target.value));
-$("#checkout").addEventListener("click",()=>{if(!cart.length){alert(t("Кошик порожній. Додайте товар, щоб продовжити.","Your cart is empty. Add an item to continue."));return}openCheckout()});
+$("#checkout").addEventListener("click",()=>{if(!cart.length){alert(t("Кошик порожній. Додайте товар, щоб продовжити.","Your cart is empty. Add an item to continue."));return}if(cart.some(x=>x.needsSize&&!x.size)){renderCart();alert(t("Оберіть розмір для всіх виробів у кошику.","Please choose a size for every item in the cart."));return}openCheckout()});
 
 // Checkout: order is recorded with Netlify Forms, prepayment is paid on WayForPay (signed by a Netlify Function).
 const checkoutPanel=$("#checkoutPanel"),checkoutBackdrop=$("#checkoutBackdrop"),checkoutForm=$("#checkoutForm"),coStatus=$("#coStatus");
 let prepayAmount=250;
-const cartTotal=()=>cart.reduce((a,x)=>a+x.price,0);
+const cartTotal=()=>cart.reduce((a,x)=>a+x.price*x.qty,0);
 function setCoStatus(msg,isError){coStatus.textContent=msg||"";coStatus.classList.toggle("error",!!isError)}
 function renderCheckoutSummary(){
   const total=cartTotal(),pre=Math.min(prepayAmount,total);
-  $("#coItems").innerHTML=cart.map(x=>`<p><span>${safeText(x.name)}</span><span>${money(x.price)}</span></p>`).join("");
+  $("#coItems").innerHTML=cart.map(x=>`<p><span>${safeText(x.name)}${x.size?` · ${x.size}`:""}${x.qty>1?` × ${x.qty}`:""}${x.custom?`<small class="cart-sub">${safeText(zonesSummary(x.custom))}</small>`:""}</span><span>${money(x.price*x.qty)}</span></p>`).join("");
   $("#coTotal").textContent=money(total);$("#coPrepay").textContent=money(pre);$("#coRest").textContent=money(total-pre);
 }
 function openCheckout(){
@@ -67,13 +77,25 @@ checkoutForm.addEventListener("submit",async e=>{
     const res=await fetch("/.netlify/functions/create-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:d.name,phone:d.phone,email:d.email,total})});
     const pay=await res.json().catch(()=>({}));
     if(!res.ok)throw new Error(pay.error||"http_"+res.status);
-    const order=new URLSearchParams({"form-name":"order",mapLink:mapLinkFor(),"bot-field":d["bot-field"]||"",orderReference:pay.orderReference,name:d.name,phone:d.phone,email:d.email,delivery:d.delivery,city:d.city,address:d.address,comment:d.comment||"",items:cart.map(x=>`${x.name} — ${x.price}`).join("\n"),total:String(total),prepay:String(pay.amount),language:lang(),mapLink:mapLinkFor()});
-    const saved=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:order});
-    if(!saved.ok)throw new Error("order_not_saved");
+    // 1) the full order (with print zones, mockups and artwork) goes to the admin panel storage
+    const payload={orderReference:pay.orderReference,orderToken:pay.orderToken,total,prepay:pay.amount,language:lang(),
+      customer:{name:d.name,phone:d.phone,email:d.email,delivery:d.delivery,city:d.city,address:d.address,comment:d.comment||"",mapLink:mapLinkFor()},
+      items:cart.map(x=>({name:x.name,price:x.price,qty:x.qty,size:x.size,custom:x.custom?{type:x.custom.type,typeLabel:x.custom.typeLabel,garmentColor:x.custom.garmentColor,printColor:x.custom.printColor,text:x.custom.text,zones:x.custom.zones,
+        files:x.custom.files.map(f=>({kind:f.kind,zone:f.zone,label:f.label,name:f.name,mime:f.mime,data:String(f.dataUrl).split(",")[1]||""}))}:undefined}))};
+    const body=JSON.stringify(payload);
+    if(body.length>5800000)throw new Error("too_large");
+    const stored=await fetch("/.netlify/functions/save-order",{method:"POST",headers:{"Content-Type":"application/json"},body});
+    if(!stored.ok){const er=await stored.json().catch(()=>({}));throw new Error(stored.status===413?"too_large":er.error||"order_not_saved")}
+    // 2) a plain-text copy goes to Netlify Forms (e-mail notifications); failure here does not stop the order
+    try{
+      const copy=new URLSearchParams({"form-name":"order","bot-field":d["bot-field"]||"",orderReference:pay.orderReference,name:d.name,phone:d.phone,email:d.email,delivery:d.delivery,city:d.city,address:d.address,comment:d.comment||"",
+        items:cart.map(x=>`${x.name}${x.size?" ["+x.size+"]":""} x${x.qty} — ${x.price*x.qty}${x.custom?" ["+zonesSummary(x.custom)+"]":""}`).join("\n"),total:String(total),prepay:String(pay.amount),language:lang(),mapLink:mapLinkFor()});
+      await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:copy});
+    }catch(e2){/* ignore */}
     setCoStatus(t("Переходимо на сторінку оплати…","Redirecting to the payment page…"));
     postToGateway(pay);
   }catch(err){
-    const msg=err.message==="not_configured"?t("Онлайн-оплата ще не налаштована. Напишіть нам: hello@leonofprint.com","Online payment is not set up yet. Please email hello@leonofprint.com"):err.message==="invalid_input"?t("Перевірте ім’я, телефон і email.","Please check your name, phone and email."):t("Не вдалося почати оплату. Спробуйте ще раз або напишіть: hello@leonofprint.com","Could not start the payment. Try again or email hello@leonofprint.com");
+    const msg=err.message==="not_configured"?t("Онлайн-оплата ще не налаштована. Напишіть нам"+contactHint()+"","Online payment is not set up yet. Please contact us"+contactHint()+""):err.message==="invalid_input"?t("Перевірте ім’я, телефон і email.","Please check your name, phone and email."):err.message==="too_large"?t("Файл зображення завеликий. Завантажте зображення меншого розміру й додайте дизайн ще раз.","The image is too large. Upload a smaller image and add the design again."):t("Не вдалося почати оплату. Спробуйте ще раз або напишіть нам"+contactHint()+"","Could not start the payment. Try again or contact us"+contactHint()+"");
     setCoStatus(msg,true);btn.disabled=false;
   }
 });
@@ -140,34 +162,180 @@ const payNotice=$("#payNotice");
 $("#payNoticeClose").addEventListener("click",()=>{payNotice.hidden=true});
 if(new URLSearchParams(location.search).get("payment")==="return"){payNotice.hidden=false;history.replaceState(null,"",location.pathname)}
 
-// LEON DESIGN in-browser mockup editor
-const garment=$("#previewGarment"), printArea=$("#printArea"), artwork=$("#uploadedArtwork"), textField=$("#designText"), printSize=$("#printSize"), sizeValue=$("#sizeValue");
-let printColor="#d9ad50", garmentColor="#17191d", artUrl=null, dragOffset=null, printPosition={x:50,y:43}, printWidthCm=35, printHeightCm=45;
-function updatePrint(){
-  const scale=Math.max(10,Math.min(100,Number(printSize.value)||100));printSize.value=String(scale);
-  printWidthCm=Math.max(1,Math.min(35,Number(printWidthCm)||35));printHeightCm=Math.max(1,Math.min(45,Number(printHeightCm)||45));
-  const fmt=v=>v.toFixed(1).replace(/\.0$/,""),w=printWidthCm*scale/100,h=printHeightCm*scale/100,mug=$("#garmentType").value==="mug";
-  sizeValue.textContent=`${fmt(w)} × ${fmt(h)} ${t("см","cm")}`;
-  const dimLabel=document.querySelector("#printDimensions");
-  if(dimLabel)dimLabel.textContent=t(`Ширина ${fmt(w)} см · Висота ${fmt(h)} см`,`Width ${fmt(w)} cm · Height ${fmt(h)} cm`)+(mug?t(" · розмір для одягу"," · apparel size"):"");
-  printArea.style.left=printPosition.x+"%";printArea.style.top=printPosition.y+"%";printArea.style.transform=`translate(-50%,-50%) scale(${scale/100})`;
-  $("#previewText").textContent=textField.value.trim();$("#previewText").style.color=printColor;
+// LEON DESIGN: 3D mannequin editor (prints on chest, back and sleeves)
+const textField=$("#designText"),printSize=$("#printSize"),sizeValue=$("#sizeValue"),stageFallback=$("#stageFallback");
+let printColor="#d9ad50",garmentColor="#17191d",printWidthCm=35,printHeightCm=45,artImg=null,artUrl=null,artPayload=null,viewer=null,activeZone="front",designSize="",designQty=1;
+const ZONE_KEYS=["front","back","sleeveL","sleeveR","mug"];
+const ZONE_DEFAULT={front:{u:.5,v:.62,scale:70,rot:0},back:{u:0,v:.62,scale:70,rot:0},sleeveL:{u:0,v:.55,scale:70,rot:-Math.PI/2},sleeveR:{u:0,v:.55,scale:70,rot:-Math.PI/2},mug:{u:0,v:.5,scale:70,rot:0}};
+const zones={};ZONE_KEYS.forEach(k=>{zones[k]={on:false,...ZONE_DEFAULT[k]}});zones.front.on=true;
+const zoneBox=()=>({front:[printWidthCm,printHeightCm],back:[printWidthCm,printHeightCm],sleeveL:[18,9],sleeveR:[18,9],mug:[14,7]});
+const zoneName=z=>({front:t("Груди","Chest"),back:t("Спина","Back"),sleeveL:t("Лівий рукав","Left sleeve"),sleeveR:t("Правий рукав","Right sleeve"),mug:t("Кружка","Mug")}[z]);
+const typeZones=ty=>ty==="mug"?["mug"]:["front","back","sleeveL","sleeveR"];
+const currentType=()=>$("#garmentType").value;
+function designNow(){
+  if(artImg&&artImg.complete&&artImg.naturalWidth)return{image:artImg,lines:[],color:printColor};
+  return{image:null,lines:[{t:textField.value.trim()||"YOUR DESIGN",s:1}],color:printColor};
 }
-textField.addEventListener("input",updatePrint);printSize.addEventListener("input",updatePrint);
-let garmentColorChosen=false;
-function applyGarmentColor(){const mug=$("#garmentType").value==="mug";garment.style.background=(mug||!garmentColorChosen)?"":`linear-gradient(110deg,${shadeColor(garmentColor,-18)},${garmentColor} 50%,${shadeColor(garmentColor,-12)})`}
-$("#garmentType").addEventListener("change",e=>{const type=e.target.value;garment.classList.toggle("hoodie-shape",type==="hoodie");garment.classList.toggle("tee-shape",type==="tee");garment.classList.toggle("mug-shape",type==="mug");document.querySelector("#garmentColorOptions").style.display=type==="mug"?"none":"flex";applyGarmentColor();updatePrint()});
-document.querySelectorAll(".garment-color").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".garment-color").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");garmentColor=btn.dataset.garmentColor;garmentColorChosen=true;applyGarmentColor()}));
-function shadeColor(hex,percent){const n=parseInt(hex.slice(1),16),t=percent<0?0:255,p=Math.abs(percent)/100;const R=n>>16,G=n>>8&255,B=n&255;return `rgb(${Math.round((t-R)*p+R)},${Math.round((t-G)*p+G)},${Math.round((t-B)*p+B)})`;}
-$("#artUpload").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){alert(t("Оберіть файл зображення.","Please choose an image file."));return}if(artUrl)URL.revokeObjectURL(artUrl);artUrl=URL.createObjectURL(file);artwork.src=artUrl;artwork.hidden=false;$("#previewText").style.display="none";});
-textField.addEventListener("input",()=>{$("#previewText").style.display=artwork.hidden?"block":"none"});
-document.querySelectorAll(".color-dot").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".color-dot").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");printColor=btn.dataset.color;updatePrint()}));
-printArea.addEventListener("pointerdown",e=>{e.preventDefault();printArea.setPointerCapture(e.pointerId);dragOffset={x:e.clientX,y:e.clientY,startX:printPosition.x,startY:printPosition.y}});
-printArea.addEventListener("pointermove",e=>{if(!dragOffset)return;const r=garment.getBoundingClientRect();printPosition.x=Math.max(18,Math.min(82,dragOffset.startX+(e.clientX-dragOffset.x)/r.width*100));printPosition.y=Math.max(12,Math.min(84,dragOffset.startY+(e.clientY-dragOffset.y)/r.height*100));updatePrint()});
-function stopDrag(){dragOffset=null}printArea.addEventListener("pointerup",stopDrag);printArea.addEventListener("pointercancel",stopDrag);
-$("#resetDesign").addEventListener("click",()=>{textField.value="YOUR DESIGN";$("#artUpload").value="";if(artUrl)URL.revokeObjectURL(artUrl);artUrl=null;artwork.hidden=true;artwork.removeAttribute("src");$("#previewText").style.display="block";printSize.value=100;printColor="#d9ad50";printPosition={x:50,y:43};garmentColor="#17191d";garmentColorChosen=false;document.querySelectorAll(".garment-color").forEach((x,i)=>x.classList.toggle("selected",i===0));applyGarmentColor();document.querySelectorAll(".color-dot").forEach(x=>x.classList.toggle("selected",x.dataset.color===printColor));updatePrint()});
+function buildPrints(){
+  const box=zoneBox(),out={};
+  typeZones(currentType()).forEach(z=>{const s=zones[z];out[z]={on:s.on,u:s.u,v:s.v,scale:s.scale,rot:s.rot,maxW:box[z][0],maxH:box[z][1]}});
+  return out;
+}
+function pushPrints(){if(viewer)viewer.setPrints(buildPrints())}
+const CFGX=window.LEON_CONFIG||{};
+const BASE_PRICE={tee:890,hoodie:1890,sweatshirt:1590,mug:390,...(CFGX.customPrices||{})};
+const EXTRA_ZONE_FEE=Number.isFinite(Number(CFGX.extraZoneFee))?Number(CFGX.extraZoneFee):150;
+const TYPE_UK={tee:"Футболка",hoodie:"Худі",sweatshirt:"Світшот",mug:"Кружка"};
+const ZONE_UK={front:"Груди",back:"Спина",sleeveL:"Лівий рукав",sleeveR:"Правий рукав",mug:"Кружка"};
+const ZONE_YAW={front:0,back:Math.PI,sleeveL:-1.05,sleeveR:1.05,mug:0};
+const customPriceFor=(ty,n)=>(BASE_PRICE[ty]||0)+EXTRA_ZONE_FEE*Math.max(0,n-1);
+function updateLabels(){
+  const z=zones[activeZone],fmt=v=>v.toFixed(1).replace(/\.0$/,""),sz=viewer&&z.on?viewer.sizeOf(activeZone):null;
+  const box=zoneBox()[activeZone],w=sz?sz.w:box[0]*z.scale/100,h=sz?sz.h:box[1]*z.scale/100;
+  sizeValue.textContent=z.on?`${fmt(w)} × ${fmt(h)} ${t("см","cm")}`:"—";
+  const dim=$("#printDimensions");
+  if(dim)dim.textContent=z.on?`${zoneName(activeZone)}: `+t(`ширина ${fmt(w)} см · висота ${fmt(h)} см`,`width ${fmt(w)} cm · height ${fmt(h)} cm`):`${zoneName(activeZone)}: `+t("принт не нанесено. Торкніться манекена або натисніть на зону.","no print yet. Tap the mannequin or pick the area.");
+  const ty=currentType(),allowed=typeZones(ty);
+  document.querySelectorAll(".zone-chip").forEach(ch=>{const k=ch.dataset.zone;ch.hidden=!allowed.includes(k);ch.classList.toggle("active",k===activeZone);ch.classList.toggle("on",!!zones[k].on)});
+  $("#zoneRow").hidden=allowed.length<2;
+  $("#zoneClear").disabled=!z.on;
+  const n=allowed.filter(k=>zones[k].on).length;
+  $("#customPrice").textContent=n?t(`${money(customPriceFor(ty,n))} за 1 шт. · зон нанесення: ${n}${designQty>1?` · разом за ${designQty} шт.`:""}`,`${money(customPriceFor(ty,n))} per piece · print areas: ${n}${designQty>1?` · total for ${designQty} pcs`:""}`):t("Нанесіть принт, щоб побачити ціну.","Place a print to see the price.");
+  $("#customPriceValue").textContent=n?money(customPriceFor(ty,n)*designQty):"—";
+  $("#sizeBlock").hidden=ty==="mug";document.querySelectorAll("[data-size-chip]").forEach(c=>c.classList.toggle("active",c.dataset.sizeChip===designSize));$("#qtyValue").textContent=designQty;
+}
+function updatePrint(){
+  printWidthCm=Math.max(1,Math.min(35,Number(printWidthCm)||35));printHeightCm=Math.max(1,Math.min(45,Number(printHeightCm)||45));
+  const z=zones[activeZone];z.scale=Math.max(10,Math.min(100,Number(printSize.value)||z.scale));printSize.value=String(z.scale);
+  pushPrints();updateLabels();
+}
+function setActive(z,turnOn,rotate){
+  activeZone=z;if(turnOn)zones[z].on=true;printSize.value=String(zones[z].scale);
+  if(rotate&&viewer)viewer.rotateTo(z);updatePrint();
+}
+function pushDesign(){if(viewer)viewer.setDesign(designNow());updateLabels()}
+textField.addEventListener("input",()=>{if(artImg){/* an uploaded image wins over text */}pushDesign()});
+printSize.addEventListener("input",updatePrint);
+document.querySelectorAll(".zone-chip").forEach(ch=>ch.addEventListener("click",()=>setActive(ch.dataset.zone,true,true)));
+$("#zoneClear").addEventListener("click",()=>{zones[activeZone].on=false;updatePrint()});
+$("#garmentType").addEventListener("change",e=>{
+  const ty=e.target.value;if(viewer){viewer.setType(ty);viewer.setColor(garmentColor)}
+  $("#garmentColorOptions").style.display=ty==="mug"?"none":"flex";
+  activeZone=ty==="mug"?"mug":"front";if(!typeZones(ty).some(z=>zones[z].on))zones[activeZone].on=true;
+  if(!zones[activeZone].on)activeZone=typeZones(ty).find(z=>zones[z].on)||activeZone;
+  printSize.value=String(zones[activeZone].scale);pushDesign();updatePrint();
+});
+document.querySelectorAll(".garment-color").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".garment-color").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");
+  garmentColor=btn.dataset.garmentColor;if(viewer)viewer.setColor(garmentColor);
+}));
+document.querySelectorAll(".color-dot").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".color-dot").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");printColor=btn.dataset.color;pushDesign();
+}));
+const readDataUrl=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+async function prepareArt(file,img){
+  const okMime=["image/png","image/jpeg","image/webp"].includes(file.type);
+  if(okMime&&file.size<=3000000)return{name:file.name,mime:file.type,dataUrl:await readDataUrl(file)};
+  const mime=/png|gif|svg/.test(file.type)?"image/png":"image/jpeg",ext=mime==="image/png"?"png":"jpg";
+  const w0=img.naturalWidth||1024,h0=img.naturalHeight||1024;let scale=Math.min(1,2400/Math.max(w0,h0)),url="";
+  const c=document.createElement("canvas"),x=c.getContext("2d");
+  for(let i=0;i<6;i++){c.width=Math.max(1,Math.round(w0*scale));c.height=Math.max(1,Math.round(h0*scale));x.clearRect(0,0,c.width,c.height);if(mime==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(img,0,0,c.width,c.height);url=c.toDataURL(mime,0.9);if(url.length*0.75<=3200000)break;scale*=0.75}
+  return{name:(file.name||"art").replace(/\.[^.]+$/,"")+"."+ext,mime,dataUrl:url};
+}
+$("#artUpload").addEventListener("change",e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){alert(t("Оберіть файл зображення.","Please choose an image file."));return}
+  if(artUrl)URL.revokeObjectURL(artUrl);artUrl=URL.createObjectURL(file);
+  const img=new Image();img.onload=async()=>{artImg=img;pushDesign();try{artPayload=await prepareArt(file,img)}catch(err){artPayload=null}};img.src=artUrl;
+});
+$("#resetDesign").addEventListener("click",()=>{
+  textField.value="YOUR DESIGN";$("#artUpload").value="";if(artUrl)URL.revokeObjectURL(artUrl);artUrl=null;artImg=null;artPayload=null;designSize="";designQty=1;
+  printColor="#d9ad50";garmentColor="#17191d";
+  document.querySelectorAll(".garment-color").forEach((x,i)=>x.classList.toggle("selected",i===0));
+  document.querySelectorAll(".color-dot").forEach(x=>x.classList.toggle("selected",x.dataset.color===printColor));
+  ZONE_KEYS.forEach(k=>{Object.assign(zones[k],ZONE_DEFAULT[k],{on:false})});
+  const ty=currentType();activeZone=ty==="mug"?"mug":"front";zones[activeZone].on=true;
+  if(viewer){viewer.setColor(garmentColor);viewer.setDesign(designNow());viewer.resetView()}
+  printSize.value=String(zones[activeZone].scale);updatePrint();
+});
 $("#focusCustomizer").addEventListener("click",()=>{$("#designer").scrollIntoView({behavior:"smooth",block:"center"});$("#artUpload").focus({preventScroll:true})});
-$("#downloadDesign").addEventListener("click",()=>{const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1100;const ctx=canvas.getContext("2d");ctx.fillStyle="#090d17";ctx.fillRect(0,0,900,1100);const isMug=$("#garmentType").value==="mug";ctx.fillStyle=isMug?"#eeeae1":(garmentColorChosen?garmentColor:"#171f2e");ctx.strokeStyle="#b88d43";ctx.lineWidth=4;if(isMug){ctx.beginPath();ctx.roundRect(220,300,430,500,42);ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(680,545,100,155,0,Math.PI*1.5,Math.PI*.5);ctx.stroke();}else{ctx.beginPath();ctx.moveTo(260,150);ctx.lineTo(365,105);ctx.lineTo(535,105);ctx.lineTo(640,150);ctx.lineTo(790,310);ctx.lineTo(680,430);ctx.lineTo(615,370);ctx.lineTo(615,980);ctx.lineTo(285,980);ctx.lineTo(285,370);ctx.lineTo(220,430);ctx.lineTo(110,310);ctx.closePath();ctx.fill();ctx.stroke();}const draw=()=>{const x=450+(printPosition.x-50)*(isMug?3.8:4.2),y=(isMug?550:540)+(printPosition.y-43)*(isMug?4.2:5.2);const scale=Number(printSize.value)/100;if(!artwork.hidden&&artwork.complete){const max=220*scale;let w=artwork.naturalWidth,h=artwork.naturalHeight;const ratio=Math.min(max/w,max/h);w*=ratio;h*=ratio;ctx.drawImage(artwork,x-w/2,y-h/2,w,h)}else{ctx.fillStyle=printColor;ctx.textAlign="center";ctx.font=`bold ${42*scale}px Arial`;ctx.fillText(textField.value.trim()||"YOUR DESIGN",x,y,400)}};if(!artwork.hidden&&!artwork.complete){artwork.onload=()=>{draw();save()};return}draw();save();function save(){const a=document.createElement("a");a.download="leon-design-mockup.png";a.href=canvas.toDataURL("image/png");a.click()}});
+document.querySelectorAll("[data-size-chip]").forEach(c=>c.addEventListener("click",()=>{designSize=c.dataset.sizeChip;updateLabels()}));
+$("#qtyMinus").addEventListener("click",()=>{designQty=Math.max(1,designQty-1);updateLabels()});
+$("#qtyPlus").addEventListener("click",()=>{designQty=Math.min(99,designQty+1);updateLabels()});
+$("#addCustom").addEventListener("click",()=>{
+  if(!viewer){alert(t("3D-перегляд недоступний на цьому пристрої.","3D preview is not available on this device."));return}
+  const ty=currentType(),list=typeZones(ty).filter(z=>zones[z].on);
+  if(!list.length){alert(t("Нанесіть принт хоча б в одну зону: торкніться манекена.","Place a print in at least one area: tap the mannequin."));return}
+  if(ty!=="mug"&&!designSize){alert(t("Оберіть розмір виробу.","Please choose a size."));$("#sizeBlock").scrollIntoView({block:"center",behavior:"smooth"});return}
+  const design=designNow(),prints=buildPrints(),files=[],zinfo=[],r1=v=>Math.round(v*10)/10;
+  list.forEach(z=>{
+    const sz=viewer.sizeOf(z)||{w:0,h:0};
+    zinfo.push({zone:z,label:ZONE_UK[z],wCm:r1(sz.w),hCm:r1(sz.h),scale:zones[z].scale,u:Math.round(zones[z].u*1000)/1000,v:Math.round(zones[z].v*1000)/1000});
+    const url=LeonMannequin.shot({type:ty,color:garmentColor,design,prints,yaw:ZONE_YAW[z],size:900,zoom:{tee:1.1,hoodie:1.05,sweatshirt:1.05,mug:1.25}[ty]||1});
+    if(url)files.push({kind:"mockup",zone:z,label:ZONE_UK[z],name:`${ty}-${z}.png`,mime:"image/png",dataUrl:url});
+  });
+  if(artPayload)files.push({kind:"artwork",label:"Файл принта",name:artPayload.name,mime:artPayload.mime,dataUrl:artPayload.dataUrl});
+  cart.push({name:`${TYPE_UK[ty]} · ${t("власний дизайн","custom design")}`,price:customPriceFor(ty,list.length),qty:designQty,size:ty==="mug"?"":designSize,needsSize:ty!=="mug",
+    custom:{type:ty,typeLabel:TYPE_UK[ty],garmentColor,printColor,text:artPayload?null:textField.value.trim(),zones:zinfo,files}});
+  renderCart();toggleCart(true);
+});
+$("#zoomIn").addEventListener("click",()=>viewer&&viewer.zoom(1.2));
+$("#zoomOut").addEventListener("click",()=>viewer&&viewer.zoom(1/1.2));
+$("#viewReset").addEventListener("click",()=>viewer&&viewer.resetView());
+$("#downloadDesign").addEventListener("click",()=>{
+  if(!viewer)return;const src=viewer.snapshot(),W=1200,Hh=1400,c=document.createElement("canvas");c.width=W;c.height=Hh;const x=c.getContext("2d");
+  const g=x.createRadialGradient(W/2,Hh*.45,80,W/2,Hh*.45,Hh*.75);g.addColorStop(0,"#1b2540");g.addColorStop(1,"#080b14");x.fillStyle=g;x.fillRect(0,0,W,Hh);
+  const r=Math.min((W-120)/src.width,(Hh-260)/src.height);x.drawImage(src,(W-src.width*r)/2,90,src.width*r,src.height*r);
+  x.fillStyle="#d9ad50";x.font="700 34px Arial";x.textAlign="center";x.fillText("LEON OF PRINT · LEON DESIGN",W/2,Hh-110);
+  const used=typeZones(currentType()).filter(z=>zones[z].on).map(zoneName).join(" · ");
+  x.fillStyle="#c4cad4";x.font="26px Arial";x.fillText(used,W/2,Hh-60);
+  const a=document.createElement("a");a.download="leon-design-mockup.png";a.href=c.toDataURL("image/png");a.click();
+});
+
+// Product photos: render the catalog items on the 3D mannequin
+const GOLD="#d9ad50";
+const SHOTS={
+  "Худі LEON Core":{type:"hoodie",color:"#17191d",lines:[{t:"LEON",s:1},{t:"OF PRINT",s:.32}],ink:GOLD,box:[22,16]},
+  "Футболка Rules":{type:"tee",color:"#17191d",lines:[{t:"OWN",s:1},{t:"YOUR",s:1},{t:"RULES",s:1}],ink:"#f5f3ed",box:[22,22]},
+  "Світшот Limited":{type:"sweatshirt",color:"#1b2740",lines:[{t:"L.",s:1},{t:"LIMITED",s:.28}],ink:GOLD,box:[18,18]},
+  "Кружка LEON Core":{type:"mug",color:"#f2efe8",lines:[{t:"LEON",s:1},{t:"OF PRINT",s:.32}],ink:GOLD,box:[8,5]}
+};
+const shotCache={};
+function shotConfig(name){
+  if(SHOTS[name])return SHOTS[name];
+  const n=String(name).toLowerCase(),ty=/кружк|mug|чашк/.test(n)?"mug":/худі|hoodie/.test(n)?"hoodie":/світшот|sweatshirt/.test(n)?"sweatshirt":"tee";
+  return{type:ty,color:"#17191d",lines:[{t:String(name).trim().slice(0,10).toUpperCase()||"LEON",s:1}],ink:GOLD,box:ty==="mug"?[8,5]:[22,12]};
+}
+function applyShots(){
+  if(!window.LeonMannequin||!LeonMannequin.supported)return;
+  document.querySelectorAll(".product").forEach(card=>{
+    const pi=card.querySelector(".product-image");if(!pi||pi.querySelector(".product-shot"))return;
+    const btn=card.querySelector("[data-add]");if(!btn)return;
+    const name=btn.dataset.add,cfg=shotConfig(name),key=name+"|"+cfg.type;
+    if(!(key in shotCache)){
+      const mug=cfg.type==="mug";
+      shotCache[key]=LeonMannequin.shot({type:cfg.type,color:cfg.color,size:640,yaw:mug?0:-0.3,design:{lines:cfg.lines,color:cfg.ink,image:null},
+        prints:{[mug?"mug":"front"]:{on:true,u:mug?0:.5,v:mug?.5:.62,maxW:cfg.box[0],maxH:cfg.box[1],scale:100,rot:0}}});
+    }
+    if(!shotCache[key])return;
+    const img=new Image();img.className="product-shot";img.alt=name;img.decoding="async";img.src=shotCache[key];
+    pi.insertBefore(img,pi.firstChild);pi.classList.add("has-shot");
+  });
+}
+
+// start the 3D viewer
+printSize.value=String(zones.front.scale);
+(function initMannequin(){
+  if(!window.LeonMannequin||!LeonMannequin.supported){stageFallback.hidden=false;$("#mannequinCanvas").hidden=true;return}
+  try{
+    viewer=LeonMannequin.create($("#mannequinCanvas"),{onPick:(zone,u,v)=>{
+      if(!typeZones(currentType()).includes(zone))return;
+      Object.assign(zones[zone],{u,v,on:true});setActive(zone,false,false);
+    }});
+    viewer.setType(currentType());viewer.setColor(garmentColor);viewer.setDesign(designNow());
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{viewer.setDesign(designNow());updateLabels()});
+  }catch(err){viewer=null;stageFallback.hidden=false;$("#mannequinCanvas").hidden=true}
+})();
 updatePrint();renderCart();
 
 // Customer account and admin dashboard: browser-only demo; production persistence requires backend.
@@ -205,6 +373,7 @@ function renderCatalog(){
     el.innerHTML=`<div class="product-image tee"><div class="garment"><b>${initials}</b><small>${safeText(p.category)}</small></div><button class="quick-add" type="button" data-add="${safeText(p.name)}" data-price="${Number(p.price)||0}" ${inStock?"":"disabled"} aria-label="${safeText(p.name)}">${inStock?"+":"–"}</button></div><div class="product-info"><div><h3>${safeText(p.name)}</h3><p>${safeText((p.colors||[]).join(", ")||p.category)}${inStock?"":" · "+t("Немає в наявності","Out of stock")}</p></div><strong>${money(p.price)}</strong></div>`;
     grid.appendChild(el);
   });
+  if(typeof applyShots==="function")applyShots();
 }
 function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function openAccount(){accountPanel.classList.add('open');accountBackdrop.classList.add('open');if(typeof refreshAccountView==='function')refreshAccountView()}
@@ -364,7 +533,7 @@ async function initAuth(){
 const adminFn="/.netlify/functions/admin-auth",adminStatus=$("#adminStatus");
 const adminCall=(method,body)=>fetch(adminFn,{method,credentials:"same-origin",headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
 async function isAdminSession(){try{const r=await adminCall("GET");return r.ok&&!!(await r.json()).admin}catch(e){return false}}
-function showAdmin(){showAccount("admin");renderAdminProducts();renderAdminReviews();loadProductionSettings()}
+function showAdmin(){showAccount("admin");renderAdminProducts();renderAdminReviews();loadProductionSettings();loadAdminOrders()}
 async function enterAdmin(){
   openAccount();showAccount("adminLogin");setStatus(adminStatus,"");$("#adminPassword").value="";
   if(await isAdminSession())showAdmin();else $("#adminPassword").focus();
@@ -385,3 +554,149 @@ $("#adminCancel").addEventListener("click",()=>{showAccount("gate");closeAccount
 $("#logoutAdmin").addEventListener("click",async()=>{try{await adminCall("DELETE")}catch(e){}showAccount("gate");closeAccount()});
 
 initAuth();checkAdminHash();
+
+
+// ===== Admin: orders with print zones, sizes and files =====
+const orderFileUrl=(k,dl)=>"/.netlify/functions/admin-orders?file="+encodeURIComponent(k)+(dl?"&download=1":"");
+const swatch=c=>`<i class="sw" style="background:${safeText(c)}"></i>${safeText(c)}`;
+function orderDate(iso){try{return new Date(iso).toLocaleString("uk-UA",{dateStyle:"short",timeStyle:"short"})}catch(e){return iso||""}}
+function orderItemHtml(it){
+  const c=it.custom;let h=`<div class="order-item"><div class="order-item-head"><b>${safeText(it.name)}</b><span>${money(it.price*(it.qty||1))}</span></div>`;
+  if(it.size||(it.qty||1)>1)h+=`<p class="order-line">${it.size?`Розмір: <b>${safeText(it.size)}</b>`:""}${it.size&&(it.qty||1)>1?" · ":""}${(it.qty||1)>1?`Кількість: <b>${it.qty}</b> × ${money(it.price)}`:""}</p>`;
+  if(c){
+    h+=`<p class="order-line">Виріб: ${safeText(c.typeLabel||c.type)} · колір виробу: ${swatch(c.garmentColor)} · колір принта: ${swatch(c.printColor)}${c.text?` · текст: «${safeText(c.text)}»`:""}</p>`;
+    h+='<div class="order-zones">';
+    (c.zones||[]).forEach(z=>{
+      const f=(c.files||[]).find(x=>x.kind==="mockup"&&x.zone===z.zone);
+      h+=`<div class="order-zone">${f?`<a href="${orderFileUrl(f.key)}" target="_blank" rel="noopener"><img loading="lazy" alt="${safeText(z.label)}" src="${orderFileUrl(f.key)}"></a>`:'<span class="order-noimg">без фото</span>'}
+        <div><b>${safeText(z.label)}</b><br>Розмір принта: <b>${z.wCm} × ${z.hCm} см</b><br><small>${z.scale}% від максимальної зони${f?` · <a href="${orderFileUrl(f.key,1)}">Завантажити фото</a>`:""}</small></div></div>`;
+    });
+    h+="</div>";
+    (c.files||[]).filter(x=>x.kind==="artwork").forEach(f=>{h+=`<p class="order-line">Файл принта від покупця: <a href="${orderFileUrl(f.key,1)}">${safeText(f.name)}</a> (<a href="${orderFileUrl(f.key)}" target="_blank" rel="noopener">переглянути</a>)</p>`});
+  }
+  return h+"</div>";
+}
+function orderHtml(o){
+  const c=o.customer||{},map=/^https:\/\/www\.google\.com\/maps\//.test(c.mapLink||"")?` · <a href="${safeText(c.mapLink)}" target="_blank" rel="noopener">карта</a>`:"";
+  return `<article class="order-card"><header><b>${safeText(o.ref)}</b><span>${orderDate(o.createdAt)}</span></header>
+    <p class="order-line"><b>${safeText(c.name)}</b> · <a href="tel:${safeText(String(c.phone||"").replace(/[^\d+]/g,""))}">${safeText(c.phone)}</a> · ${safeText(c.email)}</p>
+    <p class="order-line">${safeText(c.delivery)} · ${safeText(c.city)}, ${safeText(c.address)}${map}</p>
+    ${c.comment?`<p class="order-line">Коментар: ${safeText(c.comment)}</p>`:""}
+    ${(o.items||[]).map(orderItemHtml).join("")}
+    <p class="order-total">Разом: <b>${money(o.total)}</b> · Передоплата: <b>${money(o.prepay)}</b> · Залишок: <b>${money(o.total-o.prepay)}</b></p></article>`;
+}
+async function loadAdminOrders(){
+  const st=$("#adminOrderStatus"),list=$("#adminOrderList");setStatus(st,"Завантаження…");
+  try{
+    const r=await fetch("/.netlify/functions/admin-orders",{credentials:"same-origin"});
+    if(r.status===401){setStatus(st,"Сесія завершилась. Увійдіть ще раз.",true);return}
+    if(!r.ok)throw new Error("http_"+r.status);
+    const {orders}=await r.json();
+    $("#adminOrderCount").textContent=orders.length;
+    list.innerHTML=orders.length?orders.map(orderHtml).join(""):'<p class="account-muted">Замовлень поки немає.</p>';
+    setStatus(st,"");
+  }catch(err){setStatus(st,"Не вдалося завантажити замовлення. Переконайтеся, що сайт опубліковано через Git і що у репозиторії є файл package.json.",true)}
+}
+$("#refreshOrders").addEventListener("click",loadAdminOrders);
+document.querySelector('[data-admin-tab="orders"]').addEventListener("click",loadAdminOrders);
+
+
+// ===== Landing: prices from config, prepayment, optional Telegram / production time =====
+function renderLanding(){
+  document.querySelectorAll("[data-base-price]").forEach(el=>{el.textContent=money(BASE_PRICE[el.dataset.basePrice])});
+  const note=$("#heroPriceNote");
+  if(note)note.textContent=t(`Кожна додаткова зона нанесення: +${money(EXTRA_ZONE_FEE)}. Передоплата ${money(prepayAmount)}, решта при отриманні.`,`Each extra print area: +${money(EXTRA_ZONE_FEE)}. Prepayment ${money(prepayAmount)}, the rest on delivery.`);
+  const fp=$("#faqPrice");
+  if(fp)fp.textContent=t(`З одним принтом: футболка від ${money(BASE_PRICE.tee)}, худі від ${money(BASE_PRICE.hoodie)}, світшот від ${money(BASE_PRICE.sweatshirt)}, кружка від ${money(BASE_PRICE.mug)}. Кожна додаткова зона нанесення: +${money(EXTRA_ZONE_FEE)}. Точну суму видно в конструкторі одразу.`,`With one print: T-shirt from ${money(BASE_PRICE.tee)}, hoodie from ${money(BASE_PRICE.hoodie)}, sweatshirt from ${money(BASE_PRICE.sweatshirt)}, mug from ${money(BASE_PRICE.mug)}. Each extra print area: +${money(EXTRA_ZONE_FEE)}. The exact total is shown in the designer right away.`);
+  const days=String(cfg.productionDays||"").trim(),tp=$("#trustProduction");
+  if(tp){tp.hidden=!days;if(days)tp.querySelector("b").textContent=t(`Виготовлення: ${days} дн.`,`Production: ${days} days`)}
+  document.querySelectorAll(".tg-link").forEach(a=>{if(cfg.telegramUrl){a.href=cfg.telegramUrl;a.hidden=false}else a.hidden=true});
+}
+$("#language").addEventListener("change",renderLanding);
+renderLanding();
+fetch("/.netlify/functions/create-payment").then(r=>r.ok?r.json():null).then(x=>{if(x&&x.prepay>0){prepayAmount=x.prepay;renderLanding()}}).catch(()=>{});
+
+
+// ===== Gallery of 3D examples (or your own photos from config.js), design presets, price tiles, FAQ search =====
+const EXAMPLES=[
+  {type:"tee",color:"#17191d",lines:[{t:"OWN",s:1},{t:"YOUR",s:1},{t:"RULES",s:1}],ink:"#f5f3ed",box:[22,22],title:["Футболка · чорна","T-shirt · black"]},
+  {type:"tee",color:"#f1f0eb",lines:[{t:"STAY",s:1},{t:"GOLDEN",s:1}],ink:"#9f2630",box:[22,16],title:["Футболка · біла","T-shirt · white"]},
+  {type:"tee",color:"#17243c",lines:[{t:"NIGHT",s:1},{t:"SHIFT",s:1}],ink:GOLD,box:[22,16],title:["Футболка · темно-синя","T-shirt · navy"]},
+  {type:"tee",color:"#85888d",lines:[{t:"LEON",s:1}],ink:"#17191d",box:[22,10],title:["Футболка · сіра","T-shirt · grey"]},
+  {type:"hoodie",color:"#17191d",lines:[{t:"LEON",s:1},{t:"OF PRINT",s:.32}],ink:GOLD,box:[22,16],title:["Худі · чорне","Hoodie · black"]},
+  {type:"hoodie",color:"#542536",lines:[{t:"ROYAL",s:1}],ink:GOLD,box:[22,10],title:["Худі · бордове","Hoodie · burgundy"]},
+  {type:"hoodie",color:"#85888d",lines:[{t:"NO",s:1},{t:"LIMITS",s:1}],ink:"#17191d",box:[22,16],title:["Худі · сіре","Hoodie · grey"]},
+  {type:"sweatshirt",color:"#1b2740",lines:[{t:"L.",s:1},{t:"LIMITED",s:.28}],ink:GOLD,box:[18,18],title:["Світшот · темно-синій","Sweatshirt · navy"]},
+  {type:"sweatshirt",color:"#c6b69c",lines:[{t:"SOFT",s:1},{t:"CLUB",s:1}],ink:"#17191d",box:[20,16],title:["Світшот · бежевий","Sweatshirt · beige"]},
+  {type:"mug",color:"#f2efe8",lines:[{t:"LEON",s:1},{t:"OF PRINT",s:.32}],ink:GOLD,box:[8,5],title:["Кружка","Mug"]},
+  {type:"mug",color:"#f2efe8",lines:[{t:"GOOD",s:1},{t:"MORNING",s:1}],ink:"#17243c",box:[8,5],title:["Кружка","Mug"]},
+  {type:"mug",color:"#f2efe8",lines:[{t:"KEEP",s:1},{t:"GOING",s:1}],ink:"#9f2630",box:[8,5],title:["Кружка","Mug"]}
+];
+const galleryGrid=$("#galleryGrid");
+function galleryItems(){
+  const own=Array.isArray(cfg.gallery)?cfg.gallery.filter(g=>g&&g.src):[];
+  return own.length?own.map(g=>({photo:true,src:g.src,type:g.type||"tee",title:[g.title||"",g.title||""]})):EXAMPLES.map(e=>({...e,photo:false}));
+}
+function renderGallery(){
+  const items=galleryItems();
+  galleryGrid.innerHTML=items.map((g,i)=>`<${g.photo?"a":"button"} class="g-card" data-type="${g.type}" data-i="${i}"${g.photo?` href="${safeText(g.src)}" target="_blank" rel="noopener"`:' type="button"'}><img alt="${safeText(g.title[lang()==="en"?1:0])}" ${g.photo?`src="${safeText(g.src)}" loading="lazy"`:""}><span class="g-cap">${safeText(g.title[lang()==="en"?1:0])}</span></${g.photo?"a":"button"}>`).join("");
+  document.querySelectorAll(".g-filter").forEach(b=>{const k=b.dataset.filter,n=k==="all"?items.length:items.filter(g=>g.type===k).length;b.hidden=n===0;let c=b.querySelector("i");if(!c){c=document.createElement("i");b.appendChild(c)}c.textContent=n});
+  galleryObserved=false;observeGallery();
+}
+let galleryObserved=false,galleryDone=false;
+function observeGallery(){
+  if(galleryObserved||!galleryItems().some(g=>!g.photo))return;galleryObserved=true;
+  const go=()=>{
+    if(!window.LeonMannequin||!LeonMannequin.supported)return;
+    const items=galleryItems(),imgs=[...galleryGrid.querySelectorAll(".g-card img")];let k=0;
+    (function next(){
+      if(k>=items.length)return;const g=items[k],img=imgs[k];k++;
+      const mug=g.type==="mug",key="g|"+g.type+"|"+g.color+"|"+g.lines.map(l=>l.t).join("");
+      if(!(key in shotCache))shotCache[key]=LeonMannequin.shot({type:g.type,color:g.color,size:520,yaw:mug?0:-0.3,design:{lines:g.lines,color:g.ink,image:null},prints:{[mug?"mug":"front"]:{on:true,u:mug?0:.5,v:mug?.5:.62,maxW:g.box[0],maxH:g.box[1],scale:100,rot:0}}});
+      if(img&&shotCache[key])img.src=shotCache[key];setTimeout(next,25);
+    })();
+  };
+  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:"300px"});io.observe($("#gallery"))}else go();
+}
+$("#galleryFilters").addEventListener("click",e=>{
+  const b=e.target.closest(".g-filter");if(!b)return;
+  document.querySelectorAll(".g-filter").forEach(x=>x.classList.toggle("active",x===b));
+  galleryGrid.querySelectorAll(".g-card").forEach(c=>{c.hidden=b.dataset.filter!=="all"&&c.dataset.type!==b.dataset.filter});
+});
+function loadPreset(g){
+  const sel=$("#garmentType");sel.value=g.type;sel.dispatchEvent(new Event("change"));
+  if(g.type!=="mug"){
+    garmentColor=g.color;if(viewer)viewer.setColor(garmentColor);
+    document.querySelectorAll(".garment-color").forEach(x=>x.classList.toggle("selected",x.dataset.garmentColor===g.color));
+  }
+  textField.value=g.lines.map(l=>l.t).join(" ").slice(0,32);
+  artImg=null;artPayload=null;$("#artUpload").value="";
+  printColor=g.ink;document.querySelectorAll(".color-dot").forEach(x=>x.classList.toggle("selected",x.dataset.color===g.ink));
+  pushDesign();
+  $("#customizer").scrollIntoView({behavior:"smooth",block:"start"});
+}
+galleryGrid.addEventListener("click",e=>{const c=e.target.closest("button.g-card");if(!c)return;const g=galleryItems()[Number(c.dataset.i)];if(g&&!g.photo)loadPreset(g)});
+document.addEventListener("click",e=>{
+  const p=e.target.closest("[data-pick-type]");if(!p)return;
+  const sel=$("#garmentType");sel.value=p.dataset.pickType;sel.dispatchEvent(new Event("change"));
+  $("#customizer").scrollIntoView({behavior:"smooth",block:"start"});
+});
+renderGallery();
+$("#language").addEventListener("change",renderGallery);
+
+$("#faqSearch").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();let shown=0;
+  document.querySelectorAll("#faq details").forEach(dt=>{const hit=!q||dt.textContent.toLowerCase().includes(q);dt.hidden=!hit;if(hit)shown++});
+  $("#faqEmpty").hidden=shown>0;
+});
+$("#faqSearch").setAttribute("placeholder",t("Пошук по питаннях","Search the questions"));
+$("#language").addEventListener("change",()=>$("#faqSearch").setAttribute("placeholder",t("Пошук по питаннях","Search the questions")));
+
+(function contactLinks(){
+  const mail=cfg.contactEmail;
+  document.querySelectorAll(".mail-link").forEach(a=>{if(mail){a.href="mailto:"+mail;a.hidden=false}else a.hidden=true});
+  const biz=document.querySelector(".biz-card");if(biz)biz.hidden=!(mail||cfg.telegramUrl);
+  const lead=$("#pricesLead");
+  function leadText(){lead.textContent=t(`Ціна вказана за 1 шт. з одним принтом. Кожна додаткова зона нанесення: +${money(EXTRA_ZONE_FEE)}. Точну суму видно в конструкторі одразу.`,`Prices are per piece with one print. Each extra print area: +${money(EXTRA_ZONE_FEE)}. The exact total is shown in the designer right away.`)}
+  leadText();$("#language").addEventListener("change",leadText);
+})();
