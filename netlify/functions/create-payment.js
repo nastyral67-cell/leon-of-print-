@@ -43,6 +43,7 @@ exports.handler = async (event) => {
   return json(200, {
     action: "https://secure.wayforpay.com/pay",
     orderReference,
+    orderToken: hmac("order:" + orderReference, secret), // lets save-order accept only orders that started here
     amount,
     fields: {
       merchantAccount: account,
