@@ -390,3 +390,36 @@ section[id]{scroll-margin-top:84px}
 .designer-controls>.qty-line{grid-column:1/-1;grid-row:14}
 .designer-controls>.add-custom{grid-column:1/-1;grid-row:15}
 .designer-controls>.export-design{grid-column:2;grid-row:10}
+
+
+/* print moving + remove button on the mannequin */
+#mannequinCanvas{touch-action:none}
+#mannequinCanvas.over-print{cursor:move}
+#mannequinCanvas.moving{cursor:move}
+.stage-remove{position:absolute;top:10px;left:10px;z-index:2;padding:9px 13px;background:#2a0f14e6;border:1px solid #ff8f8f;color:#ffd5d5;font:700 11px/1 Inter,sans-serif;letter-spacing:.06em;cursor:pointer}
+.stage-remove:hover{background:#4a1820}
+.stage-remove[hidden]{display:none}
+
+
+/* gallery with real photos, lightbox, price grid for more products */
+.price-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g-modes{display:flex;gap:8px;margin:0 0 14px}
+.g-mode{padding:10px 16px;background:none;border:1px solid var(--line);color:#c4cad4;font:700 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.g-mode.active{border-color:var(--gold2);background:var(--gold);color:#0a0e18}
+.g-modes[hidden]{display:none}
+.g-grid.photos{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.g-card.photo{aspect-ratio:4/5;background:#0a0e18}
+.g-card.photo img{object-fit:cover}
+.g-card.photo img[src]{visibility:visible}
+body.lb-open{overflow:hidden}
+.lightbox{position:fixed;inset:0;z-index:90;display:grid;place-items:center}
+.lightbox[hidden]{display:none}
+.lb-backdrop{position:absolute;inset:0;background:#000d}
+.lb-box{position:relative;margin:0;max-width:min(520px,94vw);max-height:94vh;display:grid;gap:0;background:#0b101b;border:1px solid var(--line)}
+.lb-box img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#05070d}
+.lb-box figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;flex-wrap:wrap}
+.lb-box figcaption div{display:grid;gap:2px}.lb-box figcaption b{font-size:14px}.lb-box figcaption span{font-size:12px;color:var(--gold2)}
+.lb-close{position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;background:#000a;border:1px solid var(--line);color:#fff;font-size:22px;cursor:pointer;line-height:1}
+.lb-nav{position:absolute;top:38%;z-index:2;width:40px;height:56px;background:#000a;border:1px solid var(--line);color:#fff;font-size:28px;cursor:pointer;line-height:1}
+.lb-prev{left:-1px}.lb-next{right:-1px}
+@media (max-width:560px){.g-grid.photos{grid-template-columns:repeat(2,1fr)}}

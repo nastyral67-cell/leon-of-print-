@@ -65,7 +65,7 @@
     <section class="section how" id="how">
       <div class="section-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2 data-uk="Три кроки до вашої речі" data-en="Three steps to your piece">Три кроки до вашої речі</h2></div><a class="text-link" href="#customizer" data-uk="Спробувати конструктор ↗" data-en="Try the designer ↗">Спробувати конструктор ↗</a></div>
       <ol class="steps">
-        <li><span class="step-no">01</span><h3 data-uk="Оберіть виріб" data-en="Pick a product">Оберіть виріб</h3><p data-uk="Футболка, худі, світшот або кружка. Виберіть колір." data-en="T-shirt, hoodie, sweatshirt or mug. Choose a colour.">Футболка, худі, світшот або кружка. Виберіть колір.</p></li>
+        <li><span class="step-no">01</span><h3 data-uk="Оберіть виріб" data-en="Pick a product">Оберіть виріб</h3><p data-uk="Футболка, худі, зіп-худі, світшот, кружка або шопер. Виберіть колір." data-en="T-shirt, hoodie, zip hoodie, sweatshirt, mug or tote bag. Choose a colour.">Футболка, худі, зіп-худі, світшот, кружка або шопер. Виберіть колір.</p></li>
         <li><span class="step-no">02</span><h3 data-uk="Додайте принт" data-en="Add your print">Додайте принт</h3><p data-uk="Завантажте зображення або напишіть текст і торкніться манекена там, де потрібен принт." data-en="Upload an image or type a text and tap the mannequin where the print should go.">Завантажте зображення або напишіть текст і торкніться манекена там, де потрібен принт.</p></li>
         <li><span class="step-no">03</span><h3 data-uk="Оформіть замовлення" data-en="Place the order">Оформіть замовлення</h3><p data-uk="Вкажіть доставку та внесіть передоплату. Макет кожної зони потрапляє до нас разом із замовленням." data-en="Enter delivery details and pay the prepayment. The mock-up of every print area reaches us with your order.">Вкажіть доставку та внесіть передоплату. Макет кожної зони потрапляє до нас разом із замовленням.</p></li>
       </ol>
@@ -76,7 +76,7 @@
       <div class="designer" id="designer">
         <div class="designer-controls">
           <label class="control-label" for="garmentType" data-i18n="garment">ОБЕРИ РІЧ</label>
-          <select id="garmentType" class="designer-select"><option value="tee" data-i18n="tshirt">Футболка</option><option value="hoodie" data-i18n="hoodie">Худі</option><option value="sweatshirt" data-i18n="sweatshirt">Світшот</option><option value="mug" data-i18n="mug">Кружка</option></select>
+          <select id="garmentType" class="designer-select"><option value="tee" data-i18n="tshirt">Футболка</option><option value="hoodie" data-i18n="hoodie">Худі</option><option value="ziphoodie" data-i18n="ziphoodie">Зіп-худі</option><option value="sweatshirt" data-i18n="sweatshirt">Світшот</option><option value="mug" data-i18n="mug">Кружка</option><option value="tote" data-i18n="tote">Шопер</option></select>
           <label class="control-label" for="garmentColor" data-i18n="garmentColor">КОЛІР ВИРОБУ</label>
           <div class="garment-color-row" id="garmentColorOptions"><button type="button" class="garment-color selected" data-garment-color="#17191d" aria-label="Black" title="Black"></button><button type="button" class="garment-color" data-garment-color="#f1f0eb" aria-label="White" title="White"></button><button type="button" class="garment-color" data-garment-color="#17243c" aria-label="Navy" title="Navy"></button><button type="button" class="garment-color" data-garment-color="#85888d" aria-label="Grey" title="Grey"></button><button type="button" class="garment-color" data-garment-color="#c6b69c" aria-label="Beige" title="Beige"></button><button type="button" class="garment-color" data-garment-color="#9f2630" aria-label="Red" title="Red"></button><button type="button" class="garment-color" data-garment-color="#59634a" aria-label="Olive" title="Olive"></button><button type="button" class="garment-color" data-garment-color="#542536" aria-label="Burgundy" title="Burgundy"></button></div>
           <label class="control-label" for="artUpload" data-i18n="uploadArt">ЗАВАНТАЖ ЗОБРАЖЕННЯ</label>
@@ -104,11 +104,11 @@
           </div>
           <div class="mannequin-stage" id="mannequinStage">
             <canvas id="mannequinCanvas" role="img" aria-label="3D-манекен"></canvas>
+            <button class="stage-remove" type="button" id="zoneClear" data-i18n="zoneClear" hidden>Прибрати принт із цієї зони</button>
             <div class="stage-tools"><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="viewReset" aria-label="Reset view">⟲</button></div>
             <p class="stage-hint" data-i18n="dragHint">Тягніть, щоб обертати манекен. Торкніться виробу, і принт стане саме в цьому місці.</p>
             <p class="stage-fallback" id="stageFallback" hidden data-i18n="no3d">3D-перегляд недоступний на цьому пристрої. Спробуйте інший браузер.</p>
           </div>
-          <button class="btn btn-outline zone-clear" type="button" id="zoneClear" data-i18n="zoneClear">Прибрати принт із цієї зони</button>
           <p class="preview-caption" data-i18n="previewNote">Це попередній візуальний макет. Фінальний вигляд залежить від виробу та технології друку.</p></div>
       </div>
     </section>
@@ -116,7 +116,7 @@
     <section class="section prices" id="prices">
       <div class="section-heading"><div><p class="eyebrow">PRICES</p><h2 data-uk="Ціни на вироби з принтом" data-en="Prices for printed products">Ціни на вироби з принтом</h2></div></div>
       <p class="section-lead" id="pricesLead"></p>
-      <div class="price-grid"><article class="price-tile"><h3 data-uk="Футболка" data-en="T-shirt">Футболка</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="tee">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="tee" data-uk="Створити" data-en="Design">Створити</button></article><article class="price-tile"><h3 data-uk="Худі" data-en="Hoodie">Худі</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="hoodie">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="hoodie" data-uk="Створити" data-en="Design">Створити</button></article><article class="price-tile"><h3 data-uk="Світшот" data-en="Sweatshirt">Світшот</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="sweatshirt">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="sweatshirt" data-uk="Створити" data-en="Design">Створити</button></article><article class="price-tile"><h3 data-uk="Кружка" data-en="Mug">Кружка</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="mug">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="mug" data-uk="Створити" data-en="Design">Створити</button></article></div>
+      <div class="price-grid"><article class="price-tile"><h3 data-uk="Футболка" data-en="T-shirt">Футболка</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="tee">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="tee" data-uk="Створити" data-en="Design">Створити</button></article><article class="price-tile"><h3 data-uk="Худі" data-en="Hoodie">Худі</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="hoodie">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="hoodie" data-uk="Створити" data-en="Design">Створити</button></article><article class="price-tile"><h3 data-uk="Зіп-худі" data-en="Zip hoodie">Зіп-худі</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="ziphoodie">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="ziphoodie" data-uk="Створити" data-en="Design">Створити</button></article><article class="price-tile"><h3 data-uk="Світшот" data-en="Sweatshirt">Світшот</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="sweatshirt">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="sweatshirt" data-uk="Створити" data-en="Design">Створити</button></article><article class="price-tile"><h3 data-uk="Кружка" data-en="Mug">Кружка</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="mug">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="mug" data-uk="Створити" data-en="Design">Створити</button></article><article class="price-tile"><h3 data-uk="Шопер" data-en="Tote bag">Шопер</h3><p class="pt-price"><span class="from" data-uk="від" data-en="from">від</span> <b data-base-price="tote">₴</b></p><p class="pt-note" data-uk="за 1 шт. з одним принтом" data-en="per piece with one print">за 1 шт. з одним принтом</p><button class="btn btn-outline" type="button" data-pick-type="tote" data-uk="Створити" data-en="Design">Створити</button></article></div>
     </section>
 
 
@@ -142,14 +142,16 @@
     </section>
 
     <section class="section gallery" id="gallery">
-      <div class="section-heading"><div><p class="eyebrow">GALLERY</p><h2 data-uk="Приклади макетів" data-en="Design examples">Приклади макетів</h2></div></div>
-      <p class="section-lead" data-uk="Так можуть виглядати ваші вироби. Натисніть на макет, щоб відкрити його в конструкторі й змінити під себе." data-en="This is how your products can look. Tap a mock-up to open it in the designer and make it yours.">Так можуть виглядати ваші вироби. Натисніть на макет, щоб відкрити його в конструкторі й змінити під себе.</p>
+      <div class="section-heading"><div><p class="eyebrow">GALLERY</p><h2 data-uk="Наші роботи" data-en="Our work">Наші роботи</h2></div></div>
+      <p class="section-lead" data-uk="Наші роботи та приклади макетів. Натисніть на фото або макет, щоб побачити більше й створити схожий виріб." data-en="Our work and mock-up examples. Tap a photo or a mock-up to see more and create something similar.">Наші роботи та приклади макетів. Натисніть на фото або макет, щоб побачити більше й створити схожий виріб.</p>
+      <div class="g-modes" id="galleryModes" hidden><button type="button" class="g-mode active" data-mode="photos" data-uk="Фото робіт" data-en="Our work">Фото робіт</button><button type="button" class="g-mode" data-mode="mockups" data-uk="3D-макети" data-en="3D mock-ups">3D-макети</button></div>
       <div class="g-filters" id="galleryFilters" role="group" aria-label="Filter">
         <button type="button" class="g-filter active" data-filter="all" data-uk="Усі" data-en="All">Усі</button>
         <button type="button" class="g-filter" data-filter="tee" data-uk="Футболки" data-en="T-shirts">Футболки</button>
         <button type="button" class="g-filter" data-filter="hoodie" data-uk="Худі" data-en="Hoodies">Худі</button>
         <button type="button" class="g-filter" data-filter="sweatshirt" data-uk="Світшоти" data-en="Sweatshirts">Світшоти</button>
         <button type="button" class="g-filter" data-filter="mug" data-uk="Кружки" data-en="Mugs">Кружки</button>
+        <button type="button" class="g-filter" data-filter="tote" data-uk="Шопери" data-en="Tote bags">Шопери</button>
       </div>
       <div class="g-grid" id="galleryGrid"></div>
     </section>
@@ -203,7 +205,7 @@
       <div class="section-heading"><div><p class="eyebrow">QUESTIONS</p><h2 data-uk="Відповіді на головне" data-en="Quick answers">Відповіді на головне</h2></div><a class="text-link tg-link" href="#" target="_blank" rel="noopener" hidden>Telegram ↗</a></div>
       <div class="faq-search"><input id="faqSearch" type="search" class="designer-input" placeholder="Пошук по питаннях" aria-label="Search" autocomplete="off"><p class="faq-empty" id="faqEmpty" hidden data-uk="Нічого не знайдено. Спробуйте інше слово." data-en="Nothing found. Try another word.">Нічого не знайдено. Спробуйте інше слово.</p></div>
       <div class="faq-list">
-        <details><summary data-uk="Куди можна нанести принт?" data-en="Where can I place a print?">Куди можна нанести принт?</summary><p data-uk="На груди, спину та обидва рукави, причому одразу в кількох зонах. На кружці принт йде навколо чашки." data-en="On the chest, back and both sleeves, in several areas at once. On a mug the print wraps around the cup.">На груди, спину та обидва рукави, причому одразу в кількох зонах. На кружці принт йде навколо чашки.</p></details>
+        <details><summary data-uk="Куди можна нанести принт?" data-en="Where can I place a print?">Куди можна нанести принт?</summary><p data-uk="На груди, спину та обидва рукави, причому одразу в кількох зонах. На шопері принт можна нанести з обох боків, а на кружці він йде навколо чашки." data-en="On the chest, back and both sleeves, in several areas at once. On a tote bag you can print on both sides, and on a mug the print wraps around the cup.">На груди, спину та обидва рукави, причому одразу в кількох зонах. На шопері принт можна нанести з обох боків, а на кружці він йде навколо чашки.</p></details>
         <details><summary data-uk="Скільки це коштує?" data-en="How much does it cost?">Скільки це коштує?</summary><p id="faqPrice" data-uk="" data-en=""></p></details>
         <details><summary data-uk="Як відбувається оплата?" data-en="How does payment work?">Як відбувається оплата?</summary><p data-uk="Спочатку ви вносите передоплату онлайн карткою на захищеній сторінці платіжного сервісу, а решту сплачуєте при отриманні. Дані картки на нашому сайті не вводяться." data-en="First you pay the prepayment online by card on the payment provider’s secure page, and the rest on delivery. Card details are never entered on our site.">Спочатку ви вносите передоплату онлайн карткою на захищеній сторінці платіжного сервісу, а решту сплачуєте при отриманні. Дані картки на нашому сайті не вводяться.</p></details>
         <details><summary data-uk="Які файли підійдуть для принта?" data-en="Which files work for a print?">Які файли підійдуть для принта?</summary><p data-uk="PNG, JPG або WebP. Найкраще виглядає велике зображення, а PNG із прозорим тлом дає найчистіший результат. Дуже великі файли сайт зменшує автоматично." data-en="PNG, JPG or WebP. A large image looks best and a PNG with a transparent background gives the cleanest result. Very large files are reduced automatically.">PNG, JPG або WebP. Найкраще виглядає велике зображення, а PNG із прозорим тлом дає найчистіший результат. Дуже великі файли сайт зменшує автоматично.</p></details>
@@ -245,6 +247,16 @@
       <small class="co-note" data-i18n="coNote">Оплата карткою відбувається на захищеній сторінці WayForPay. Дані картки на цьому сайті не вводяться й не зберігаються.</small>
     </form>
   </section>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+    <figure class="lb-box">
+      <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next">›</button>
+      <img id="lbImg" alt="">
+      <figcaption><div><b id="lbTitle"></b><span id="lbPrice"></span></div><button class="btn btn-gold" id="lbCreate" type="button" data-uk="Створити такий виріб" data-en="Create something similar">Створити такий виріб</button></figcaption>
+    </figure>
+  </div>
   <div class="account-backdrop" id="accountBackdrop"></div>
   <section class="account-panel" id="accountPanel" aria-label="Особистий кабінет">
     <button class="account-close" id="accountClose" type="button">×</button>
