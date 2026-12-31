@@ -5,7 +5,7 @@ import wfp from "./_wfp.js";
 
 const { hmac, safeEqual } = wfp;
 
-const TYPES = ["tee", "hoodie", "sweatshirt", "mug"];
+const TYPES = ["tee", "hoodie", "ziphoodie", "sweatshirt", "mug", "tote"];
 const ZONES = ["front", "back", "sleeveL", "sleeveR", "mug"];
 const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
 const MIMES = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
